@@ -1393,7 +1393,7 @@ const i18n = {
     tk_sm_note: 'Your notes', tk_sm_note_ph: 'What did you hear? What stood out? How will you respond? (at least 40 characters)', tk_sm_done_btn: 'I listened — save my notes', tk_sm_update: 'Update notes', tk_sm_undo: 'Mark as not done', tk_sm_saved: 'Saved.', tk_sm_min: 'Please write at least 40 characters of notes.', tk_sm_undone: 'Marked as not done.',
     tk_rep_d: 'After the sermons, write a report: what you learned, how your view of the nations changed, and how God is sending you.', tk_rep_locked: 'Finish {n} sermons to unlock the report ({a} checked so far).', tk_rep_ph: 'Write your report here. (at least 300 characters)', tk_rep_submit: 'Submit report', tk_rep_update: 'Update report', tk_rep_min: 'Please write at least 300 characters.', tk_rep_saved: 'Report submitted.', tk_rep_status: 'Submitted {d}', tk_rep_comment: 'Leader comment',
     grad_req_explore: 'Explore, all lessons confirmed ({a}/{b})', grad_req_persp: 'Perspectives, all lessons confirmed ({a}/{b})', grad_req_sermons: 'Sermons confirmed by your leader ({a}/{b})', grad_req_report: 'Final report confirmed',
-    tk_ld_t: 'Trainees', tk_ld_none: 'No trainees yet. Students who sign or apply for your nations appear here.', tk_ld_no_report: 'No report yet.', tk_ld_comment_ph: 'Leave a comment for the student', tk_ld_comment_save: 'Save comment',
+    tk_ld_t: 'Trainees', tk_ld_leader: 'Leader', tk_ld_admin_only: 'A leader’s own training is confirmed by an admin.', tk_ld_none: 'No trainees yet. Students who sign or apply for your nations appear here.', tk_ld_no_report: 'No report yet.', tk_ld_comment_ph: 'Leave a comment for the student', tk_ld_comment_save: 'Save comment',
     set_sermon: 'Sermons required to graduate', set_sermon_d: 'How many of the 126 sermons a student must finish (1–126).',
     train_lang_t: 'Language training', train_lang_d: 'Memorize the core gospel message in the local language — infinite repeat, listen, shadow, hide & self-test.',
     train_course_t: 'Mission curriculum', train_course_d: 'Video lessons with written reflections. Track your progress.',
@@ -1682,7 +1682,7 @@ const i18n = {
     tk_sm_note: '내 노트', tk_sm_note_ph: '무엇을 들었나요? 마음에 남은 것은? 어떻게 반응할 건가요? (40자 이상)', tk_sm_done_btn: '들었어요 — 노트 저장', tk_sm_update: '노트 수정', tk_sm_undo: '완료 취소', tk_sm_saved: '저장했어요.', tk_sm_min: '노트를 40자 이상 써 주세요.', tk_sm_undone: '완료를 취소했어요.',
     tk_rep_d: '설교를 마친 뒤 보고서를 쓰세요. 배운 것, 나라들을 보는 눈이 어떻게 달라졌는지, 하나님이 나를 어떻게 보내시는지.', tk_rep_locked: '설교 {n}편을 마치면 보고서를 쓸 수 있어요 (지금 {a}편).', tk_rep_ph: '여기에 보고서를 쓰세요. (300자 이상)', tk_rep_submit: '보고서 제출', tk_rep_update: '보고서 수정', tk_rep_min: '300자 이상 써 주세요.', tk_rep_saved: '보고서를 제출했어요.', tk_rep_status: '{d} 제출', tk_rep_comment: '리더 코멘트',
     grad_req_explore: 'Explore 전 강 확인 ({a}/{b})', grad_req_persp: 'Perspectives 전 강 확인 ({a}/{b})', grad_req_sermons: '설교 리더 확인 ({a}/{b})', grad_req_report: '수료 보고서 확인',
-    tk_ld_t: '훈련생', tk_ld_none: '아직 훈련생이 없어요. 이 나라에 이름을 쓰거나 신청한 학생이 여기에 보여요.', tk_ld_no_report: '아직 보고서가 없어요.', tk_ld_comment_ph: '학생에게 코멘트를 남기세요', tk_ld_comment_save: '코멘트 저장',
+    tk_ld_t: '훈련생', tk_ld_leader: '리더', tk_ld_admin_only: '리더 본인의 훈련은 관리자가 확인해요.', tk_ld_none: '아직 훈련생이 없어요. 이 나라에 이름을 쓰거나 신청한 학생이 여기에 보여요.', tk_ld_no_report: '아직 보고서가 없어요.', tk_ld_comment_ph: '학생에게 코멘트를 남기세요', tk_ld_comment_save: '코멘트 저장',
     set_sermon: '수료에 필요한 설교 수', set_sermon_d: '126편 중 몇 편을 마쳐야 하는지 (1–126).',
     train_lang_t: '언어 훈련', train_lang_d: '핵심 복음 메시지를 현지어로 완벽 암기 — 무한 반복, 듣기, 따라하기, 가리기, 자가 테스트.',
     train_course_t: '선교 교육', train_course_d: '영상 강의 시청 후 소감을 작성합니다. 진행률을 확인하세요.',
@@ -6536,6 +6536,8 @@ async function leaderTraineesHTML() {
   const [pl, ap] = await Promise.all([pq, aq]);
   const cmap = {};
   [...(pl.data || []), ...(ap.data || [])].forEach(r => { (cmap[r.user_id] ||= new Set()).add(r.country_id); });
+  const leaderIds = new Set((state.leaders || []).map(l => l.user_id));
+  if (!scope) (state.leaders || []).forEach(l => { (cmap[l.user_id] ||= new Set()).add(l.country_id); });   // 관리자: 리더 본인의 훈련도 여기서 확인
   const ids = Object.keys(cmap);
   const head = n => `<div class="section-head"><h2>${esc(t('tk_ld_t'))}</h2><span class="small muted">${esc(String(ids.length))}</span></div>${n ? `<div class="banner" style="margin-bottom:12px">${icon('clock')}<span>${esc(t('tk_ld_waiting_n', { n }))}</span></div>` : ''}`;
   if (!ids.length) return head(0) + card(emptyHTML('book', t('tk_ld_none')));
@@ -6561,7 +6563,8 @@ async function leaderTraineesHTML() {
     const st = trainingStats({ by: b, report: rep[p.id] }, mineS.length ? got / mineS.length : 0);
     const wait = st.exW + st.peW + st.seW + (st.repSent && !st.rep ? 1 : 0);
     waitTotal += wait;
-    return { p, b, cs, got, tot: mineS.length, st, r: rep[p.id], wait, self: p.id === state.profile.id };
+    const isLd = leaderIds.has(p.id);
+    return { p, b, cs, got, tot: mineS.length, st, r: rep[p.id], wait, isLd, self: p.id === state.profile.id || (isLd && !isAdmin()) };
   }).sort((a, b) => b.wait - a.wait || b.st.pct - a.st.pct || (a.p.name || '').localeCompare(b.p.name || ''));
   const chip = (label, a, b, ok, w) => `<span class="chip ${ok ? 'ok' : ''}">${esc(label)} ${esc(String(a))}${b != null ? '/' + b : ''}${w ? ` <em class="chip-w">+${w}</em>` : ''}</span>`;
   const weekTiles = (x, track) => {
@@ -6577,11 +6580,11 @@ async function leaderTraineesHTML() {
         <p class="small" style="margin:8px 0">${para(r.note || '')}</p>${x.self ? '' : `<button type="button" class="btn ${r.confirmed_at ? 'light' : 'navy'} sm-btn" data-lc="${esc(x.p.id)}:sermon:${r.item}">${esc(r.confirmed_at ? t('tk_ld_unconfirm') : t('tk_ld_confirm'))}</button>`}</details>`).join('')}</div>`;
   };
   return head(waitTotal) + card(rows.map(x => `<details class="trainee" data-uid="${esc(x.p.id)}" ${open.has(x.p.id) ? 'open' : ''}>
-      <summary><div class="row between" style="gap:10px"><b>${esc(x.p.name || '—')}</b><span class="num small">${x.st.pct}%</span></div>
+      <summary><div class="row between" style="gap:10px"><b>${esc(x.p.name || '—')}${x.isLd ? ` <span class="chip" style="margin-left:6px">${esc(t('tk_ld_leader'))}</span>` : ''}</b><span class="num small">${x.st.pct}%</span></div>
         <div class="small muted" style="margin:2px 0 6px">${x.cs.map(id => flag(countryById(id)?.code)).join(' ')} ${esc(x.p.school || '')}${x.p.role === 'graduate' ? ' · ' + esc(t('role_graduate')) : ''}</div>
         <div class="bar"><i style="width:${x.st.pct}%"></i></div>
         <div class="chips tr-chips">${chip(t('tk_lang'), x.got, x.tot || null, x.tot && x.got >= x.tot)}${chip('Explore', x.st.ex, TRACK_WEEKS.explore, x.st.exOk, x.st.exW)}${chip('Perspectives', x.st.pe, TRACK_WEEKS.perspectives, x.st.peOk, x.st.peW)}${chip(t('tk_sermons'), x.st.se, x.st.need, x.st.seOk, x.st.seW)}${chip(t('tk_report'), x.st.rep ? '✓' : x.st.repSent ? '…' : '–', null, x.st.rep)}</div></summary>
-      <div class="trainee-body">${weekTiles(x, 'explore')}${weekTiles(x, 'perspectives')}${sermons(x)}
+      <div class="trainee-body">${x.isLd && x.self && x.p.id !== state.profile.id ? `<p class="small muted" style="margin:0 0 10px">${esc(t('tk_ld_admin_only'))}</p>` : ''}${weekTiles(x, 'explore')}${weekTiles(x, 'perspectives')}${sermons(x)}
         <div class="trk-h"><b>${esc(t('tk_report'))}</b>${x.r && !x.self ? `<button type="button" class="btn ${x.r.confirmed_at ? 'light' : 'navy'} sm-btn" data-lc-rep="${esc(x.p.id)}:${x.r.confirmed_at ? 0 : 1}">${esc(x.r.confirmed_at ? t('tk_ld_unconfirm') : t('tk_ld_confirm'))}</button>` : ''}</div>
         ${x.r ? `<p class="small muted" style="margin:0 0 6px">${esc(fmtDate(x.r.updated_at || x.r.submitted_at))} · ${esc(x.r.confirmed_at ? t('tk_status_ok') : t('tk_status_wait'))}</p><p style="margin:0 0 12px">${para(x.r.body)}</p>
         <form data-tr-comment="${esc(x.p.id)}"><label class="field"><span>${esc(t('tk_rep_comment'))}</span><textarea name="c" maxlength="2000" placeholder="${esc(t('tk_ld_comment_ph'))}">${esc(x.r.leader_comment || '')}</textarea></label>

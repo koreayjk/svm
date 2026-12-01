@@ -386,3 +386,21 @@ set app.uid = :'stud';
 update public.training_reports set body = '보고서를 고쳤어요' where user_id = :'stud';
 select test.ok((select confirmed_at from public.training_reports where user_id = :'stud') is null, '보고서를 고치면 확인이 풀린다');
 reset role;
+
+-- ===== 21. 리더 본인의 훈련은 관리자만 확인 =====
+insert into public.country_leaders (country_id, user_id) values (:kr, :'lead2') on conflict do nothing;
+insert into public.nation_pledges (user_id, country_id) values (:'lead2', :kr) on conflict do nothing;
+insert into public.training_progress (user_id, track, item) values (:'lead2', 'explore', 1) on conflict do nothing;
+insert into public.training_reports (user_id, body) values (:'lead2', '리더의 보고서') on conflict do nothing;
+set role authenticated; set app.uid = :'lead';
+update public.training_progress set confirmed_at = now() where user_id = :'lead2' and track = 'explore' and item = 1;
+update public.training_reports set confirmed_at = now() where user_id = :'lead2';
+reset role;
+select test.ok((select confirmed_at from public.training_progress where user_id = :'lead2' and track = 'explore' and item = 1) is null, '다른 리더는 리더의 강의 체크를 확인할 수 없다');
+select test.ok((select confirmed_at from public.training_reports where user_id = :'lead2') is null, '다른 리더는 리더의 보고서를 확인할 수 없다');
+set role authenticated; set app.uid = :'admin';
+update public.training_progress set confirmed_at = now() where user_id = :'lead2' and track = 'explore' and item = 1;
+update public.training_reports set confirmed_at = now() where user_id = :'lead2';
+reset role;
+select test.ok((select confirmed_by from public.training_progress where user_id = :'lead2' and track = 'explore' and item = 1) = :'admin'::uuid, '관리자는 리더의 강의 체크를 확인한다');
+select test.ok((select confirmed_at from public.training_reports where user_id = :'lead2') is not null, '관리자는 리더의 보고서를 확인한다');
