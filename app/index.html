@@ -2577,7 +2577,7 @@ function storeBadges() {
     <a class="sb" href="${STORE_GOOGLE}" target="_blank" rel="noopener">${gp}<span><small>${gsmall}</small><b>Google Play</b></span></a></div></div>`;
 }
 const CAN_DOWNLOAD = !NATIVE;   // 파일 저장·공유가 막힌 환경(미리보기 빌드·앱 안)에서는 false
-const sb = DEMO ? createDemoClient() : supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+const sb = DEMO ? createDemoClient() : supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, CONFIG.SUPABASE_SCHEMA ? { db: { schema: CONFIG.SUPABASE_SCHEMA } } : undefined);
 
 async function loadProfile() {
   if (!state.session) { state.profile = null; return; }
@@ -2901,7 +2901,7 @@ function bindAuth() {
       } else if (state.authMode === 'signup') {
         const { data, error } = await sb.auth.signUp({
           email: f.email.trim(), password: f.password,
-          options: { emailRedirectTo: redirectTo, data: { name: f.name.trim(), lang: state.lang, age_range: f.age_range || undefined } },
+          options: { emailRedirectTo: redirectTo, data: { app: 'svm', name: f.name.trim(), lang: state.lang, age_range: f.age_range || undefined } },
         });
         if (error) throw error;
         if (data.session) toast(t('signup_done'));
