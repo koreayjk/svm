@@ -868,7 +868,7 @@
       if (!configured || !window.supabase) { show('info', 'sm_soon'); return; }
       btn.disabled = true; show('info', 'sm_sending');
       try {
-        sb = sb || window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+        sb = sb || window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: false }, ...(cfg.SUPABASE_SCHEMA ? { db: { schema: cfg.SUPABASE_SCHEMA } } : {}) });
         const { error } = await sb.from('newsletter_signups').insert(row);
         if (error && error.code === '23505') show('ok', 'sm_dup');
         else if (error) { console.error(error); show('err', 'sm_err'); }
