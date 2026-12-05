@@ -24,7 +24,7 @@
 - 채팅 전체(답장·이모지·수정/삭제·사진·멘션·고정·검색·읽음·입력 중), 리더 방, 개선 제안, 컨퍼런스 접수, 비상 버튼, 여정 일정표, 기도 짝, 데스크톱 레이아웃.
 - 폰 하단 메뉴 = 4개 + 더보기, 폰 글자 한 단계 축소, 채팅 입력창 하단 고정 버그 수정(#75).
 - 스토어 스크린샷 재생성(#76). `node tools/store_screenshots.js http://localhost:8811 store/screenshots`(먼저 `python3 -m http.server 8811`).
-- Supabase 프로젝트 `svm` (id `uafdrygbaloqffhwcebc`). **다른 프로젝트(aim, tcs, imcms 등)는 건드리지 않기.** SQL 01~16 적용됨. **SQL 17(나이대)은 사용자가 아직 실행 전일 수 있음.**
+- Supabase: 2026-12 부터 aim 프로젝트(`lnrugwschlcesaaertgc`)의 `svm` 스키마를 씁니다 (옛 svm 프로젝트 `uafdrygbaloqffhwcebc` 는 이전 후 폐기 예정). Edge Function `svm-push`·`svm-translate`, 매일 알림 cron `svm-reminders`. **aim 의 다른 스키마(aim, cafe, kfr 등)는 건드리지 않기.**
 - `push` 함수 v3 배포, Verify JWT 꺼짐, DB 웹훅 `push_on_notification`(notifications INSERT) 생성, `PUSH_WEBHOOK_SECRET` 설정됨(테스트 알림으로 200 `no devices` 확인).
 - 나이대 선택 항목(SQL 17 + 가입/마이 폼 + 관리자 통계 "나이대별") 추가 작업 중/완료 — PR 상태 확인.
 
