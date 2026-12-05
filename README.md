@@ -111,7 +111,7 @@ sql/05_생활_문구.sql     선교지 생활 안내 문구 바꾸기 (예전 �
 ### 1. Supabase 프로젝트
 1. [supabase.com](https://supabase.com) 에서 새 프로젝트 생성
 2. **SQL Editor** 에서 순서대로 실행: `01_스키마.sql` → `02_RLS.sql` → `03_국가_시드.sql`
-   (현재 프로젝트: `uafdrygbaloqffhwcebc`)
+   (현재: aim 프로젝트 `lnrugwschlcesaaertgc` 안의 `svm` 스키마 — config.js 의 SUPABASE_SCHEMA)
    (모두 여러 번 실행해도 안전합니다)
 3. **Authentication → URL Configuration**
    - Site URL: `https://svmagain.org/app/`
