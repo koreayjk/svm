@@ -1,4 +1,4 @@
-"""복음 메시지 예시 (5문장 × 7개 언어) — SQL 시드와 데모 데이터의 공통 원본.
+"""복음 메시지 예시 (5문장 × 8개 언어) — SQL 시드와 데모 데이터의 공통 원본.
 
 ⚠️ 예시 번역입니다. 발족식 전에 각 나라 현지 사역자가 검수한 문장으로 교체하세요
    (앱의 관리 → 훈련 → 복음 메시지 문장에서 바로 고칠 수 있습니다).
@@ -65,6 +65,13 @@ LOCAL = {  # code → [(local text, pronunciation)] in seq order
         ('لو آمنت بيسوع، هتاخد غفران الخطايا والحياة الأبدية.', 'Law āmant be-Yasū‘, hatākhod ghofrān el-khaṭāya wel-ḥayāh el-abadeyya.'),
         ('تحب تقبل يسوع النهارده؟', 'Teḥebb te’bal Yasū‘ en-nahārda?'),
     ],
+    'IN': [
+        ('परमेश्वर आपसे प्रेम करता है।', 'Parmeshwar aapse prem karta hai.'),
+        ('सब मनुष्यों ने पाप किया है और परमेश्वर से दूर हो गए हैं।', 'Sab manushyon ne paap kiya hai aur Parmeshwar se door ho gaye hain.'),
+        ('यीशु हमारे पापों के लिए क्रूस पर मरा और फिर जी उठा।', 'Yeeshu hamare paapon ke liye kroos par mara aur phir jee utha.'),
+        ('यदि आप यीशु पर विश्वास करें, तो आपको पापों की क्षमा और अनन्त जीवन मिलता है।', 'Yadi aap Yeeshu par vishwas karein, to aapko paapon ki kshama aur anant jeevan milta hai.'),
+        ('क्या आप आज यीशु को स्वीकार करेंगे?', 'Kya aap aaj Yeeshu ko sweekar karenge?'),
+    ],
 }
 
 def q(s): return "'" + s.replace("'", "''") + "'"
@@ -72,7 +79,7 @@ def q(s): return "'" + s.replace("'", "''") + "'"
 def sql():
     base = ',\n    '.join(f"({n}, {q(en)}, {q(ko)})" for n, en, ko in BASE)
     loc = ',\n    '.join(f"({q(code)}, {i + 1}, {q(t)}, {q(p)})" for code, rows in LOCAL.items() for i, (t, p) in enumerate(rows))
-    return f"""-- ③ 언어 훈련: 복음 메시지 예시 (5문장 × 7개 언어) — tools/gospel_sample.py 로 생성
+    return f"""-- ③ 언어 훈련: 복음 메시지 예시 (5문장 × 8개 언어) — tools/gospel_sample.py 로 생성
 --   ⚠️ 예시 번역입니다. 현지 사역자가 검수한 문장으로 바꾸세요 (앱: 관리 → 훈련 → 복음 메시지 문장)
 insert into public.gospel_messages (title, base_text, sort_order)
 select {q(TITLE)}, {q(' '.join(en for _, en, _ in BASE))}, 1
