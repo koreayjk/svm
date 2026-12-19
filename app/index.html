@@ -37,7 +37,7 @@
     --orange-ink: #CC4D14;      /* filled orange behind white text (AA 4.5:1) */
     --orange-ink-2: #B8440F;
     --hint: #646D7F;            /* small grey text, AA on white and on --bg */
-    --bg: #F4F5F8;
+    --bg: #F4F5F7;
     --text: #0D1B3A;
     --muted: #4A5568;
     --muted-2: #5B6475;
@@ -96,15 +96,15 @@
   /* ---------- type: size-specific tracking & leading ---------- */
   h1, h2, h3 { text-wrap: balance; margin: 0; }
   p { text-wrap: pretty; margin: 0 0 10px; }
-  .display { font-size: 34px; font-weight: 900; line-height: 1.12; letter-spacing: -.035em; }
-  h1 { font-size: 28px; font-weight: 900; line-height: 1.18; letter-spacing: -.03em; }
-  h2 { font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
-  h3 { font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+  .display { font-size: 34px; font-weight: 700; line-height: 1.16; letter-spacing: -.02em; }
+  h1 { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  h2 { font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+  h3 { font-size: 16.5px; font-weight: 700; line-height: 1.4; letter-spacing: 0; }
   .lede { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0; max-width: 32em; }
   .muted { color: var(--muted); }
   .small { font-size: 14px; line-height: 1.5; }
   .num { font-family: var(--font-num); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; }
-  .tagline { font-family: var(--font-num); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .tagline { font-family: var(--font-num); font-weight: 600; letter-spacing: .04em; }
   /* caption — sentence case, quiet */
   .eyebrow, .eyebrow.plain {
     display: inline-flex; align-items: center; gap: 6px;
@@ -150,10 +150,8 @@
   .core.quiet { background: var(--surface); }
   .core.dark {
     position: relative; overflow: hidden; isolation: isolate; color: #fff;
-    background:
-      radial-gradient(90% 70% at 100% 0%, rgba(242, 103, 34, .2), transparent 62%),
-      linear-gradient(170deg, #15284F 0%, var(--navy) 70%);
-    box-shadow: 0 18px 40px -18px rgba(13, 27, 58, .45);
+    background: linear-gradient(170deg, #15284F 0%, var(--navy) 70%);
+    box-shadow: none;
   }
   .core.dark .muted { color: rgba(255, 255, 255, .66); }
   .core > .sep { height: 1px; background: var(--separator); margin: 18px 0; }
@@ -164,7 +162,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 50px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
-    background: var(--orange-ink); color: #fff; font-weight: 700; font-size: 16.5px; letter-spacing: -.01em; line-height: 1.2; text-align: center;
+    background: var(--orange-ink); color: #fff; font-weight: 700; font-size: 16.5px; letter-spacing: 0; line-height: 1.2; text-align: center;
     transition: transform .35s var(--ease), background-color .2s var(--ease), opacity .2s var(--ease);
   }
   .btn:hover { background: var(--orange-ink-2); }
@@ -215,7 +213,7 @@
     flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; background: transparent; padding: 8px; border-radius: 9px; cursor: pointer;
     font-weight: 500; font-size: 15px; color: var(--text); transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
   }
-  .seg:has(button:nth-child(4)) button { flex: 1 1 auto; font-size: 14px; padding: 8px 6px; letter-spacing: -.01em; }
+  .seg:has(button:nth-child(4)) button { flex: 1 1 auto; font-size: 14px; padding: 8px 6px; letter-spacing: 0; }
   .seg button.active { background: #fff; font-weight: 700; box-shadow: 0 1px 2px rgba(13, 27, 58, .1), 0 3px 8px rgba(13, 27, 58, .06); }
 
   .lang-toggle { display: inline-flex; padding: 2px; border-radius: 10px; background: var(--fill-2); }
@@ -265,7 +263,7 @@
   .list-row:first-child { padding-top: 0; }
   .list-row:last-child { padding-bottom: 0; }
   .list-row .meta { flex: 1; min-width: 0; }
-  .list-row .meta .t { font-weight: 500; font-size: 16px; letter-spacing: -.01em; }
+  .list-row .meta .t { font-weight: 500; font-size: 16px; letter-spacing: 0; }
   .list-row .meta .d { color: var(--muted); font-size: 14px; margin-top: 1px; line-height: 1.45; }
   .list-row .meta .ellip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .list-row > .tag { background: none; color: var(--hint); padding: 0; }
@@ -295,20 +293,19 @@
   .island {
     position: fixed; z-index: var(--z-nav); left: 50%; transform: translateX(-50%);
     bottom: calc(var(--safe-b) + 10px); width: min(560px, calc(100% - 24px));
-    border-radius: 999px; padding: 4px;
-    background: rgba(255, 255, 255, .72);
-    -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
-    box-shadow: inset 0 0 0 .5px rgba(13, 27, 58, .1), inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 30px -8px rgba(13, 27, 58, .2);
+    border-radius: 24px; padding: 4px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--separator), 0 8px 24px -12px rgba(13, 27, 58, .2);
   }
   .island-inner { display: flex; height: calc(var(--island-h) - 8px); }
   .island a {
     flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    color: var(--muted-2); font-size: 10.5px; font-weight: 500; border-radius: 999px;
+    color: var(--muted-2); font-size: 10.5px; font-weight: 500; border-radius: 20px;
     transition: background-color .3s var(--ease), color .2s var(--ease), transform .3s var(--ease);
   }
   .island a .ico { display: grid; place-items: center; height: 28px; }
   @media (max-width: 374px) { .island a { font-size: 9.5px; } }
-  @media (min-width: 768px) and (max-width: 1023px) { .island-inner:has(> a:nth-child(7)) a { font-size: 9.5px; letter-spacing: -.02em; padding-inline: 0; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .island-inner:has(> a:nth-child(7)) a { font-size: 10px; letter-spacing: 0; padding-inline: 0; } }
   /* 휴대폰: 자주 쓰는 4개 + 더보기, 나머지는 시트로 */
   .island a.nav-more { display: none; }
   @media (max-width: 767px) { .island a.ov { display: none; } .island a.nav-more { display: flex; } }
@@ -327,7 +324,7 @@
   .greet .date { font-size: 13.5px; font-weight: 500; color: var(--muted-2); margin-bottom: 2px; }
   .meet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .dday { font-family: var(--font-num); font-weight: 600; font-size: 40px; line-height: .9; color: #FF8A4C; font-variant-numeric: tabular-nums; }
-  .meet-title { font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; margin: 18px 0 8px; }
+  .meet-title { font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; margin: 18px 0 8px; }
   .meet-when { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 15.5px; }
   .meet-when b { font-weight: 500; }
   .meet-when .num { font-size: 18px; }
@@ -340,7 +337,7 @@
   .rail::-webkit-scrollbar { display: none; }
   .rail > .shell { scroll-snap-align: start; margin: 0; }
   .concept-n { font-family: var(--font-num); font-weight: 600; font-size: 30px; line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
-  .concept h3 { font-size: 18px; margin: 22px 0 8px; letter-spacing: -.02em; }
+  .concept h3 { font-size: 18px; margin: 24px 0 8px; letter-spacing: 0; }
   .concept p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
   .signoff { text-align: center; margin: 44px 0 4px; }
   .signoff img { width: 56px; opacity: .85; display: block; margin: 0 auto 10px; }
@@ -351,7 +348,7 @@
   .country-link:active { transform: scale(.97); transition-duration: .12s; }
   .country-link .core { display: flex; flex-direction: column; gap: 14px; padding: 18px; transition: box-shadow .35s var(--ease); }
   .country-link:hover .core { box-shadow: var(--shadow-lift); }
-  .country-link .name { font-weight: 700; font-size: 17px; letter-spacing: -.02em; line-height: 1.25; }
+  .country-link .name { font-weight: 700; font-size: 17px; letter-spacing: 0; line-height: 1.25; }
   .country-link .foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
   .flame-count { display: inline-flex; align-items: center; gap: 4px; color: var(--muted-2); font-size: 16px; }
   .flame-count svg { width: 15px; height: 15px; color: var(--orange); }
@@ -365,7 +362,7 @@
 
   .detail-hero { padding: 6px 0 22px; }
   .detail-hero .flag-tile { display: block; margin-bottom: 10px; }
-  .detail-hero h1 { font-size: 34px; letter-spacing: -.035em; margin-bottom: 8px; }
+  .detail-hero h1 { font-size: 34px; letter-spacing: -.02em; margin-bottom: 8px; }
   .info-sec + .info-sec { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--separator); }
   .info-sec p { margin: 6px 0 0; max-width: 36em; font-size: 16px; line-height: 1.6; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -471,24 +468,16 @@
     .core { box-shadow: 0 0 0 1px #9AA3B2; }
     .muted, .eyebrow, .list-row .meta .d { color: #2D3748; }
   }
-  /* ---------- pastel wash background (brand-tinted lavender → peach) ---------- */
-  body { background: #F2F3F8; }
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(65% 42% at 0% 0%, rgba(176, 189, 242, .6), transparent 70%),
-      radial-gradient(60% 40% at 100% 6%, rgba(255, 200, 170, .55), transparent 70%),
-      radial-gradient(80% 50% at 50% 105%, rgba(206, 213, 246, .55), transparent 70%),
-      linear-gradient(180deg, #ECEFFA 0%, #F6F1F0 48%, #F1F2F8 100%);
-  }
-  .core { background: rgba(255, 255, 255, .88); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 1px rgba(13, 27, 58, .02), 0 10px 28px -12px rgba(64, 76, 140, .16); }
-  .apphead.scrolled { background: rgba(240, 241, 249, .72); }
+  /* ---------- flat neutral surface ---------- */
+  body { background: var(--bg); }
+  .core { background: var(--surface); box-shadow: 0 0 0 1px var(--separator); }
+  .apphead.scrolled { background: rgba(244, 245, 248, .9); }
   input[type=text], input[type=email], input[type=password], input[type=tel], select { background-color: rgba(13, 27, 58, .05); }
 
   /* location chip */
   .loc-chip {
     display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px 7px 10px; border-radius: 999px;
-    background: rgba(255, 255, 255, .8); box-shadow: 0 1px 2px rgba(13, 27, 58, .05); font-size: 13.5px; font-weight: 500; color: var(--navy);
+    background: var(--surface); box-shadow: 0 0 0 1px var(--separator); font-size: 13.5px; font-weight: 500; color: var(--navy);
   }
   .loc-chip svg { width: 16px; height: 16px; color: var(--orange); }
 
@@ -499,9 +488,9 @@
     transition: transform .35s var(--ease);
   }
   .stat:active { transform: scale(.97); transition-duration: .1s; }
-  .stat.peach { background: linear-gradient(155deg, #FFE6D6 0%, #FFCDB0 100%); }
-  .stat.lav { background: linear-gradient(155deg, #E6E9FC 0%, #CDD4F6 100%); }
-  .stat .s-ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .6); }
+  .stat.peach { background: var(--orange-soft); }
+  .stat.lav { background: #ECEEF3; }
+  .stat .s-ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .8); }
   .stat .s-ico svg { width: 19px; height: 19px; }
   .stat.peach .s-ico { color: var(--orange-dark); }
   .stat .big { font-family: var(--font-num); font-weight: 600; font-size: 50px; line-height: .85; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
@@ -527,7 +516,7 @@
   .pill-w.warn { color: var(--danger); }
   .pill-w.mine { background: var(--orange-ink); color: #fff; }
   .dest .d-bot { position: absolute; left: 16px; right: 16px; bottom: 16px; }
-  .dest .d-name { font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; text-shadow: 0 1px 12px rgba(13, 27, 58, .25); }
+  .dest .d-name { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
   .dest .d-meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .88); }
   .dest .d-meta svg { width: 15px; height: 15px; color: #FFB48A; }
   .dest .d-meta .num { font-size: 16px; color: #fff; }
@@ -541,7 +530,7 @@
   .dest.hero { min-height: 300px; margin: 6px 0 14px; border-radius: 28px; }
   .dest.hero .flag-big { font-size: 160px; right: -14px; top: 40px; }
   .dest.hero .d-bot { left: 20px; right: 20px; bottom: 20px; }
-  .dest.hero h1 { color: #fff; font-size: 34px; letter-spacing: -.035em; text-shadow: 0 1px 14px rgba(13, 27, 58, .25); }
+  .dest.hero h1 { color: #fff; font-size: 34px; letter-spacing: -.02em; }
   .back-fab {
     position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
     background: rgba(255, 255, 255, .92); color: var(--navy); box-shadow: 0 4px 12px rgba(13, 27, 58, .15); transition: transform .3s var(--ease);
@@ -562,7 +551,7 @@
   }
   .orbit .core-logo img { width: 92px; height: auto; }
   @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-  .auth-title { font-size: 34px; font-weight: 900; letter-spacing: -.035em; line-height: 1.15; margin: 10px 0 8px; }
+  .auth-title { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: 10px 0 8px; }
   @media (prefers-reduced-motion: reduce) { .orbit .bub { animation: none; } }
   /* ---------- events ---------- */
   .event-hero { position: relative; display: block; color: #fff; margin-bottom: 12px; }
@@ -573,7 +562,7 @@
   .event-hero .ev-badge svg { width: 14px; height: 14px; }
   .event-hero .ev-dd { font-family: var(--font-num); font-weight: 600; font-size: 46px; line-height: .85; text-align: right; font-variant-numeric: tabular-nums; }
   .event-hero .ev-dd small { display: block; font-family: var(--font); font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, .65); margin-top: 6px; }
-  .event-hero h2 { color: #fff; font-size: 25px; letter-spacing: -.03em; line-height: 1.2; margin-top: auto; padding-top: 22px; }
+  .event-hero h2 { color: #fff; font-size: 25px; letter-spacing: -.01em; line-height: 1.2; margin-top: auto; padding-top: 22px; }
   .event-hero .ev-sub { color: rgba(255, 255, 255, .78); font-size: 15px; margin-top: 4px; }
   .event-hero .ev-when { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, .85); }
   .event-hero .ev-when span { display: inline-flex; align-items: center; gap: 5px; }
@@ -585,7 +574,7 @@
     flex: 0 0 auto; width: 50px; border-radius: 13px; overflow: hidden; text-align: center; background: #fff;
     box-shadow: 0 0 0 1px var(--separator), 0 2px 6px rgba(13, 27, 58, .06);
   }
-  .date-tile .m { display: block; background: var(--orange-ink); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 0 2px; }
+  .date-tile .m { display: block; background: var(--orange-ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0; padding: 3px 0 2px; }
   .date-tile .d { display: block; font-family: var(--font-num); font-weight: 600; font-size: 24px; line-height: 1; padding: 5px 0 6px; color: var(--navy); }
   a.list-row { color: inherit; }
   .list-row .chev { color: #A3ABB9; display: grid; }
@@ -828,7 +817,7 @@
   .sos-ico { width: 40px; height: 40px; border-radius: 12px; background: #C53030; color: #fff; display: grid; place-items: center; flex: none; }
   .sos-num { font-family: var(--font-num); font-size: 34px; font-weight: 600; margin-top: 6px; letter-spacing: .02em; }
   .sos-ack { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #E8F6EE; color: #165a35; display: flex; gap: 8px; align-items: flex-start; font-weight: 600; }
-  .trip-home { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 18px 20px; border-radius: 24px; background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #fff; text-decoration: none; box-shadow: 0 14px 30px -18px rgba(242, 103, 34, .8); }
+  .trip-home { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 18px 20px; border-radius: 24px; background: var(--orange-ink); color: #fff; text-decoration: none; }
   .trip-dd { font-family: var(--font-num); font-weight: 600; font-size: 44px; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .trip-go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; flex: none; }
   .trip-sum { margin-top: 12px; display: grid; gap: 8px; }
@@ -841,7 +830,7 @@
   .cd-done { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .14); font-weight: 700; display: flex; gap: 8px; align-items: center; }
   .cf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 14px; }
   .cf-stats div { background: var(--surface); border-radius: 16px; padding: 12px 8px; text-align: center; }
-  .cf-stats b { display: block; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .cf-stats b { display: block; font-size: 24px; letter-spacing: 0; color: var(--navy); }
   .cf-stats span { font-size: 12px; color: var(--muted-2); }
   .cf-row .meta { min-width: 0; } .cf-row.in .t { color: var(--muted-2); }
   .mr-wrap + .mr-wrap { border-top: 1px solid var(--line); }
@@ -975,7 +964,7 @@
   .sent-top .n { font-family: var(--font-num); font-weight: 600; font-size: 15px; color: var(--orange-dark); }
   .play-one { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: #fff; color: var(--navy); box-shadow: var(--shadow); }
   .play-one svg { width: 17px; height: 17px; }
-  .local { font-size: 21px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+  .local { font-size: 21px; font-weight: 700; line-height: 1.5; letter-spacing: 0; }
   .pron { font-size: 14px; color: var(--orange-dark); margin-top: 3px; font-style: italic; }
   .local:lang(ja), .local:lang(th), .local[lang=ja], .local[lang=th] { word-break: normal; line-break: strict; }
   .mean { font-size: 14px; color: var(--muted); margin-top: 6px; }
@@ -1014,8 +1003,8 @@
   .wk { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 84px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform .15s var(--ease), border-color .2s, background .2s, box-shadow .2s; }
   .wk:active:not(:disabled) { transform: scale(.97); }
   .wk:disabled { cursor: default; }
-  .wk-l { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .wk-n { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .wk-l { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .wk-n { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
   .wk-s { margin-top: auto; font-size: 11.5px; color: var(--muted); }
   .wk-ic { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(13,27,58,.2); color: transparent; }
   .wk-ic svg { width: 12px; height: 12px; }
@@ -1030,7 +1019,7 @@
   .lsn:active { transform: scale(.985); }
   .lsn-n { flex: none; font-size: 26px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: rgba(13,27,58,.28); min-width: 36px; }
   .lsn-b { flex: 1; min-width: 0; display: grid; gap: 2px; }
-  .lsn-b small { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lsn-b small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
   .lsn-b b { font-size: 15px; font-weight: 600; line-height: 1.3; }
   .lsn-d { font-size: 12.5px; font-weight: 400; line-height: 1.45; color: var(--muted-2); }
   .lsn.ok .lsn-d { color: rgba(255,255,255,.78); }
@@ -1440,7 +1429,7 @@ const i18n = {
     room_members: '{n} members', room_members_one: '1 member', room_join: 'Join this room', room_leave: 'Leave room',
     room_join_d: 'Talk with everyone who carries this nation. Joining a room is not the same as applying, so come and go anytime.',
     room_joined_toast: 'You joined the {c} room.', room_left_toast: 'You left the room.',
-    room_empty: 'No messages yet. Say hello!', room_placeholder: 'Message', room_send: 'Send',
+    room_empty: 'No messages yet. Say hello', room_placeholder: 'Message', room_send: 'Send',
     room_deleted: 'Message deleted', room_delete: 'Delete', room_safety: 'Never share local believers’ names, faces or exact locations.',
     room_about: 'About {c}', rooms_mine: 'My country rooms', rooms_mine_empty: 'You haven’t joined a room yet. Pick a nation below.',
     rooms_other: 'More rooms', rooms_join_short: 'Join', yesterday: 'Yesterday', you: 'You',
@@ -1551,7 +1540,7 @@ const i18n = {
     course_submit: 'Submit and complete', course_done: 'Completed', course_saved: 'Lesson completed.', course_update: 'Update reflection',
     course_admin: 'Reply from a leader', course_min: 'Please write a few sentences (at least 30 characters).', course_none: 'No lessons yet.', course_watch: 'Watch the video',
     grad_t: 'Graduation', grad_req_courses: 'All required lessons ({a}/{b})', grad_req_lang: 'Pass a language self-test',
-    grad_request: 'Request graduation', grad_pending: 'Your graduation request is being reviewed.', grad_done: 'You are a graduate. Well done!',
+    grad_request: 'Request graduation', grad_pending: 'Your graduation request is being reviewed.', grad_done: 'You are a graduate. Well done',
     grad_sent: 'Graduation requested.', grad_rejected: 'Your last request was not approved. Keep training and request again.',
     grad_note: 'A leader reviews your lessons, language practice and Sunday attendance.',
     admin_training: 'Training', adm_grad_requests: 'Graduation requests', adm_grad_none: 'No pending requests.', adm_approve: 'Approve', adm_reject: 'Reject',
@@ -1561,7 +1550,7 @@ const i18n = {
     adm_desc_en: 'Description (English)', adm_desc_ko: 'Description (Korean)', adm_order: 'Order', adm_required: 'Required for graduation',
     adm_delete: 'Delete', adm_deleted: 'Deleted.', adm_add: 'Add', adm_tap_twice: 'Tap again to delete',
     // ④⑤⑥⑧⑨
-    no_country: 'No specific country', checked_in: 'Checked in. Welcome!', check_in: 'Check in', checked_in_tag: 'Checked in', check_in_demo: 'Demo: check in anytime',
+    no_country: 'No specific country', checked_in: 'Checked in. Welcome', check_in: 'Check in', checked_in_tag: 'Checked in', check_in_demo: 'Demo: check in anytime',
     att_sub: 'Sunday Mission Gathering, every week 2–4 PM.', att_total: 'gatherings attended', att_streak: 'weeks in a row',
     att_present: 'Present', att_absent: 'Absent', att_none: 'No gatherings recorded yet.',
     g_sermon: 'Message notes', g_sharing: 'Sharing', g_no_notes: 'No notes for this gathering.',
@@ -1598,7 +1587,7 @@ const i18n = {
     nx_title: 'What is next?', nx_d: 'You have been on the field. Pick a next step and your leader will follow up.', nx_again: 'Go again', nx_again_d: 'Another break, same or a new nation', nx_longer: 'Go longer', nx_longer_d: 'A 1–2 year path', nx_mentor: 'Help the next team', nx_mentor_d: 'Share what you learned with new students', nx_pray: 'Keep carrying this nation', nx_pray_d: 'Pray and stay connected', nx_sent: 'Your leader was told. They will reach out.', nx_msg_again: 'I would like to go again. Can we talk about the next trip?', nx_msg_longer: 'I am interested in a longer path (1–2 years). Can we talk about it?', nx_msg_mentor: 'I would like to help the next team of students. How can I?',
     at_title: 'Needs your attention', at_clear: 'All clear. Nothing needs your attention right now.', at_help: 'Help requests not yet seen', at_quiet: 'No check-in for 3+ days', at_new: 'Applications to review', at_ins: 'Insurance to verify', at_ext: 'Extension requests', at_soon: 'Leaving within 7 days',
     tr_title: 'Trip itinerary', tr_to: 'Departure to {c}', tr_dd: 'D-{n}', tr_today: 'Departure day', tr_out: 'Outbound flight', tr_out_ph: 'Airline and flight number', tr_out_when: 'Departure (date, time, airport)', tr_arrive: 'Arrival (date, time, airport)', tr_back: 'Return flight', tr_back_when: 'Return (date, time, airport)', tr_meet: 'Who meets you', tr_meet_ph: 'Name or church that will pick you up', tr_contact: 'Local contact', tr_contact_ph: 'Phone or chat for your first days', tr_save: 'Save itinerary', tr_saved: 'Itinerary saved.', tr_share: 'Share with family', tr_copied: 'Summary copied. Paste it into a message.', tr_empty: 'Add your flight details so your family and your team leader can follow your trip.', tr_edit: 'Edit', tr_summary_head: 'My SVM trip', tr_sens: 'Local contact is left out of the shared summary for safety.', tr_home_cta: 'Open itinerary',
-    cd_tonight: 'Tonight', cd_doors: 'Doors {t}', cd_here: "I'm here", cd_here_done: 'You are checked in. Welcome!', cd_here_ok: 'Welcome. You are checked in.', cd_sign: 'Sign your nation', cd_tent: 'Tent Village', cd_tent_d: 'Walk the nation booths', cd_map: 'Open map', cd_door: 'Door check-in', cd_prog: 'Tonight', cd_demo_note: 'Preview of the conference-day screen.',
+    cd_tonight: 'Tonight', cd_doors: 'Doors {t}', cd_here: "I'm here", cd_here_done: 'You are checked in. Welcome', cd_here_ok: 'Welcome. You are checked in.', cd_sign: 'Sign your nation', cd_tent: 'Tent Village', cd_tent_d: 'Walk the nation booths', cd_map: 'Open map', cd_door: 'Door check-in', cd_prog: 'Tonight', cd_demo_note: 'Preview of the conference-day screen.',
     cf_title: 'Conference check-in', cf_sub: 'Check people in at the door. Search by name, email or group.', cf_registered: 'Registered', cf_in: 'Checked in', cf_walk: 'Walk-ins', cf_app: 'App check-ins', cf_people: '{n} people', cf_search: 'Search name, email or group', cf_checkin: 'Check in', cf_undo: 'Undo', cf_in_at: 'In {t}', cf_group: 'Group', cf_walk_t: 'Add a walk-in', cf_walk_name: 'Name', cf_walk_email: 'Email (optional)', cf_walk_group: 'Group name (optional)', cf_walk_size: 'People', cf_walk_add: 'Add and check in', cf_none: 'No one found.', cf_added: 'Added and checked in.', cf_need_name: 'Please enter a name.', cf_link_d: 'Door check-in, walk-ins and counts for the conference',
     net_title: 'Leaders room', net_link_d: 'All leaders together, plus a room for each nation', net_d: 'Missionaries, country leaders and SVM leaders from every nation. Students do not see this.', net_safe: 'Please do not post names, faces or exact locations of local believers, especially for sensitive countries.', net_all: 'All leaders', net_d_country: 'Missionaries, the SVM country leader and HQ for {c}. Students do not see this.', net_role_partner: 'Missionary', net_role_leader: 'Country leader', net_role_admin: 'SVM HQ', net_none: 'No messages yet. Say hello to the other leaders.', nt_net_msg: 'New message in the leaders room.',
     fd_more_t: 'Post news or a video', fd_more_d: 'Updates, YouTube videos and prayer news for this nation.', fd_more_btn: 'Post',
@@ -1609,7 +1598,7 @@ const i18n = {
     au_saved: 'Recording saved.', au_too_big: 'The file is too large (8 MB max).', au_mic: 'Microphone access is needed to record.', au_busy: 'Finish the current recording first.',
     nt_title: 'Notifications', nt_none: 'No notifications yet.', nt_generic: 'You have an update.',
     nt_app: 'Your application for {c}: {s}', nt_ext_ok: 'Extension approved. New return date: {d}', nt_ext_no: 'Your extension request (to {d}) was not approved.',
-    nt_grad_ok: 'You are now a graduate. Congratulations!', nt_grad_no: 'Your graduation request was not approved yet. Keep training!',
+    nt_grad_ok: 'You are now a graduate. Congratulations', nt_grad_no: 'Your graduation request was not approved yet. Keep training',
     nt_testi_ok: 'Your testimony “{x}” is now published.', nt_testi_no: 'Your testimony “{x}” was not published.',
     nt_sup_ok: 'Your support story “{x}” is now published.', nt_sup_no: 'Your support story “{x}” was not published.',
     nt_reply: 'A leader replied to your reflection.', nt_team: 'You were added to {x}.',
@@ -1724,7 +1713,7 @@ const i18n = {
     room_members: '{n}명 참여', room_members_one: '1명 참여', room_join: '방 참여하기', room_leave: '방 나가기',
     room_join_d: '이 나라를 품은 사람들과 이야기해요. 방 참여는 신청과 별개라서 언제든 나가고 들어올 수 있어요.',
     room_joined_toast: '{c} 나라방에 참여했어요.', room_left_toast: '방에서 나갔어요.',
-    room_empty: '아직 메시지가 없어요. 먼저 인사해 보세요!', room_placeholder: '메시지', room_send: '보내기',
+    room_empty: '아직 메시지가 없어요. 먼저 인사해 보세요', room_placeholder: '메시지', room_send: '보내기',
     room_deleted: '삭제된 메시지', room_delete: '삭제', room_safety: '현지 성도의 실명·얼굴·정확한 위치는 올리지 마세요.',
     room_about: '{c} 소개', rooms_mine: '내 나라방', rooms_mine_empty: '아직 참여한 방이 없어요. 아래에서 나라를 골라 보세요.',
     rooms_other: '다른 나라방', rooms_join_short: '참여', yesterday: '어제', you: '나',
@@ -1831,7 +1820,7 @@ const i18n = {
     course_submit: '제출하고 완료', course_done: '완료', course_saved: '강의를 완료했어요.', course_update: '소감 수정',
     course_admin: '리더의 답글', course_min: '몇 문장 이상 적어 주세요 (30자 이상).', course_none: '아직 강의가 없습니다.', course_watch: '영상 보기',
     grad_t: '수료', grad_req_courses: '필수 강의 모두 완료 ({a}/{b})', grad_req_lang: '언어 자가 테스트 통과',
-    grad_request: '수료 신청', grad_pending: '수료 신청을 검토하고 있어요.', grad_done: '수료 회원이 되었어요. 수고하셨습니다!',
+    grad_request: '수료 신청', grad_pending: '수료 신청을 검토하고 있어요.', grad_done: '수료 회원이 되었어요. 수고하셨습니다',
     grad_sent: '수료를 신청했어요.', grad_rejected: '지난 신청은 반려되었어요. 훈련을 이어가고 다시 신청해 주세요.',
     grad_note: '리더가 강의, 언어 연습, 주일 출석을 보고 승인합니다.',
     admin_training: '훈련', adm_grad_requests: '수료 요청', adm_grad_none: '대기 중인 요청이 없습니다.', adm_approve: '승인', adm_reject: '반려',
@@ -1840,7 +1829,7 @@ const i18n = {
     adm_courses: '강의', adm_course_new: '새 강의', adm_title_en: '제목 (영어)', adm_title_ko: '제목 (한국어)', adm_video: '유튜브 링크',
     adm_desc_en: '설명 (영어)', adm_desc_ko: '설명 (한국어)', adm_order: '순서', adm_required: '수료 필수',
     adm_delete: '삭제', adm_deleted: '삭제되었습니다.', adm_add: '추가', adm_tap_twice: '한 번 더 누르면 삭제',
-    no_country: '나라 선택 안 함', checked_in: '출석했어요. 환영합니다!', check_in: '출석 체크', checked_in_tag: '출석 완료', check_in_demo: '데모: 언제든 체크인 가능',
+    no_country: '나라 선택 안 함', checked_in: '출석했어요. 환영합니다', check_in: '출석 체크', checked_in_tag: '출석 완료', check_in_demo: '데모: 언제든 체크인 가능',
     att_sub: '매주 주일 오후 2–4시 미션 게더링.', att_total: '번 출석', att_streak: '주 연속',
     att_present: '출석', att_absent: '결석', att_none: '아직 기록된 모임이 없습니다.',
     g_sermon: '말씀 노트', g_sharing: '나눔', g_no_notes: '이 모임의 기록이 없습니다.',
@@ -1877,7 +1866,7 @@ const i18n = {
     nx_title: '다음 걸음은?', nx_d: '선교지를 다녀오셨어요. 다음 걸음을 고르면 리더가 이어서 연락해요.', nx_again: '다시 가기', nx_again_d: '이번 방학에 같은 나라나 새로운 나라로', nx_longer: '더 길게 가기', nx_longer_d: '1~2년 길', nx_mentor: '다음 팀 돕기', nx_mentor_d: '새 학생들에게 배운 것을 나누기', nx_pray: '이 나라 계속 품기', nx_pray_d: '기도하며 이어가기', nx_sent: '리더에게 알렸어요. 곧 연락할 거예요.', nx_msg_again: '다시 가고 싶어요. 다음 여정을 의논할 수 있을까요?', nx_msg_longer: '더 긴 길(1~2년)에 관심이 있어요. 이야기 나눌 수 있을까요?', nx_msg_mentor: '다음 학생 팀을 돕고 싶어요. 어떻게 하면 될까요?',
     at_title: '지금 챙겨 주세요', at_clear: '모두 확인했어요. 지금 챙길 일이 없습니다.', at_help: '아직 확인 안 한 도움 요청', at_quiet: '3일 이상 안부 없음', at_new: '검토할 신청', at_ins: '확인할 보험', at_ext: '연장 요청', at_soon: '7일 안에 출발',
     tr_title: '여정 일정표', tr_to: '{c} 출발', tr_dd: 'D-{n}', tr_today: '출발하는 날', tr_out: '가는 항공편', tr_out_ph: '항공사와 편명', tr_out_when: '출발 (날짜, 시간, 공항)', tr_arrive: '도착 (날짜, 시간, 공항)', tr_back: '오는 항공편', tr_back_when: '귀국 (날짜, 시간, 공항)', tr_meet: '마중 나오는 분', tr_meet_ph: '마중 나오는 분이나 교회 이름', tr_contact: '현지 연락처', tr_contact_ph: '처음 며칠 연락할 전화번호나 메신저', tr_save: '일정 저장', tr_saved: '일정을 저장했어요.', tr_share: '가족과 공유', tr_copied: '요약을 복사했어요. 메시지에 붙여 넣으세요.', tr_empty: '항공편을 적어 두면 가족과 리더가 여정을 함께 볼 수 있어요.', tr_edit: '수정', tr_summary_head: '나의 SVM 선교 여정', tr_sens: '안전을 위해 현지 연락처는 공유 요약에서 뺐어요.', tr_home_cta: '일정 열기',
-    cd_tonight: '오늘 밤', cd_doors: '{t} 입장', cd_here: '도착했어요', cd_here_done: '체크인되었어요. 환영합니다!', cd_here_ok: '환영합니다. 체크인되었어요.', cd_sign: '내 나라에 이름 쓰기', cd_tent: '텐트 빌리지', cd_tent_d: '나라별 부스 둘러보기', cd_map: '지도 열기', cd_door: '현장 접수', cd_prog: '오늘 순서', cd_demo_note: '행사 당일 화면 미리보기입니다.',
+    cd_tonight: '오늘 밤', cd_doors: '{t} 입장', cd_here: '도착했어요', cd_here_done: '체크인되었어요. 환영합니다', cd_here_ok: '환영합니다. 체크인되었어요.', cd_sign: '내 나라에 이름 쓰기', cd_tent: '텐트 빌리지', cd_tent_d: '나라별 부스 둘러보기', cd_map: '지도 열기', cd_door: '현장 접수', cd_prog: '오늘 순서', cd_demo_note: '행사 당일 화면 미리보기입니다.',
     cf_title: '컨퍼런스 접수', cf_sub: '입구에서 도착한 분을 체크인합니다. 이름, 이메일, 단체 이름으로 찾을 수 있어요.', cf_registered: '등록', cf_in: '체크인', cf_walk: '현장 등록', cf_app: '앱 체크인', cf_people: '{n}명', cf_search: '이름, 이메일, 단체 검색', cf_checkin: '체크인', cf_undo: '취소', cf_in_at: '{t} 입장', cf_group: '단체', cf_walk_t: '현장 등록 추가', cf_walk_name: '이름', cf_walk_email: '이메일 (선택)', cf_walk_group: '단체 이름 (선택)', cf_walk_size: '인원', cf_walk_add: '추가하고 체크인', cf_none: '찾는 분이 없어요.', cf_added: '추가하고 체크인했어요.', cf_need_name: '이름을 입력해 주세요.', cf_link_d: '현장 접수, 현장 등록, 인원 현황',
     net_title: '리더 대화방', net_link_d: '전체 리더 방과 나라별 리더 방', net_d: '모든 나라의 선교사님, 나라 리더, SVM 리더가 함께 보는 방이에요. 학생에게는 보이지 않습니다.', net_safe: '현지 성도의 이름·얼굴·정확한 위치는 올리지 마세요. 특히 민감 국가는 더 조심해 주세요.', net_all: '전체 리더', net_d_country: '{c} 선교사님, SVM 나라 리더, 본부가 함께 봅니다. 학생에게는 보이지 않습니다.', net_role_partner: '선교사님', net_role_leader: '나라 리더', net_role_admin: 'SVM 본부', net_none: '아직 메시지가 없어요. 다른 리더들에게 인사해 보세요.', nt_net_msg: '리더 대화방에 새 메시지가 있어요.',
     fd_more_t: '소식·영상 올리기', fd_more_d: '이 나라의 근황, 유튜브 영상, 기도 소식을 올릴 수 있어요.', fd_more_btn: '올리기',
@@ -1888,7 +1877,7 @@ const i18n = {
     au_saved: '녹음을 저장했어요.', au_too_big: '파일이 너무 큽니다 (최대 8MB).', au_mic: '녹음하려면 마이크 권한이 필요합니다.', au_busy: '지금 녹음을 먼저 끝내 주세요.',
     nt_title: '알림', nt_none: '아직 알림이 없습니다.', nt_generic: '새 소식이 있어요.',
     nt_app: '{c} 신청: {s}', nt_ext_ok: '연장이 승인되었어요. 새 귀국 예정일: {d}', nt_ext_no: '{d}까지 연장 신청이 반려되었어요.',
-    nt_grad_ok: '수료 회원이 되었어요. 축하합니다!', nt_grad_no: '수료 신청이 아직 승인되지 않았어요. 훈련을 이어가 주세요!',
+    nt_grad_ok: '수료 회원이 되었어요. 축하합니다', nt_grad_no: '수료 신청이 아직 승인되지 않았어요. 훈련을 이어가 주세요',
     nt_testi_ok: '간증 “{x}”이(가) 공개되었어요.', nt_testi_no: '간증 “{x}”은(는) 공개되지 않았어요.',
     nt_sup_ok: '후원 사연 “{x}”이(가) 공개되었어요.', nt_sup_no: '후원 사연 “{x}”은(는) 공개되지 않았어요.',
     nt_reply: '리더가 내 소감에 답글을 달았어요.', nt_team: '{x}에 추가되었어요.',
@@ -3073,9 +3062,9 @@ const VIEWS = {
     return `
       <div class="greet">
         <span class="loc-chip">${icon('pin')}Bryan/College Station</span>
-        <div class="date" style="margin-top:16px">${esc(todayLabel)}</div>
+        <div class="date" style="margin-top:16px">${esc(firstName ? t('hello', { name: firstName }) : t('hello_anon'))}</div>
         <div class="row between top">
-          <h1 class="display">${esc(firstName ? t('hello', { name: firstName }) : t('hello_anon'))}</h1>
+          <h1 class="display">${esc(todayLabel)}</h1>
           <div style="padding-top:8px">${roleTag(p.role)}</div>
         </div>
       </div>
