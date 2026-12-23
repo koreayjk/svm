@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arise, World · Raise a Missionary · SVM</title>
+<meta name="description" content="Arise, World — raise a missionary. Sponsor one student in Bangkok, one-to-one, and help raise a future missionary. $100/mo covers living; $200/mo covers living and education. The sending side is Into the World — Send a Missionary.">
+<meta property="og:title" content="Arise, World · Raise a Missionary · SVM">
+<meta property="og:description" content="Sponsor one student, one-to-one, and help raise a future missionary in Bangkok.">
+<meta property="og:image" content="https://svmagain.org/assets/images/hero.jpg">
+<link rel="canonical" href="https://svmagain.org/raise/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://svmagain.org/raise/">
+<meta property="og:site_name" content="SVM · Student Volunteer Movement">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F3F8">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Raise a Missionary — scoped styles, built on the site's own tokens */
+  .rz-hero{ background:radial-gradient(1100px 460px at 50% -12%, var(--navy-2) 0%, var(--navy) 62%); color:#fff; text-align:center; padding:56px 0 60px; }
+  .rz-hero .logo{ height:40px; margin-bottom:16px; }
+  .rz-hero .eyebrow{ font-family:var(--font-num); letter-spacing:.18em; text-transform:uppercase; font-weight:600; font-size:14px; color:#f3b38a; }
+  .rz-hero h1{ font-size:clamp(34px,6vw,58px); line-height:1.04; margin:12px 0 6px; font-weight:900; letter-spacing:-.5px; }
+  .rz-hero h1 em{ font-style:normal; color:var(--orange); }
+  .rz-hero .verse{ color:#f3b38a; font-style:italic; font-weight:600; font-size:clamp(14px,2vw,17px); margin:4px 0 16px; }
+  .rz-hero .lede{ color:#c6d2e8; max-width:620px; margin:0 auto 24px; font-size:clamp(15px,2.3vw,19px); }
+  .rz-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .rz-btns .btn.on-navy{ background:rgba(255,255,255,.08); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+  .rz-pair{ display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:30px; color:#aebbd6; font-size:13px; }
+  .rz-pair .chip{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); padding:7px 15px; border-radius:999px; }
+  .rz-pair .chip b{ color:#fff; } .rz-pair .chip .r{ color:var(--orange); font-weight:700; }
+  .rz-sec{ padding:56px 0; }
+  .rz-h{ text-align:center; max-width:640px; margin:0 auto 32px; }
+  .rz-h h2{ font-size:clamp(24px,4vw,34px); margin:6px 0 8px; font-weight:900; letter-spacing:-.4px; color:var(--navy); }
+  .rz-h p{ color:var(--muted,#5a6479); margin:0; }
+  .rz-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .rz-step{ background:var(--surface,#fff); border:1px solid var(--line,#e4e9f2); border-radius:16px; padding:22px; }
+  .rz-step .n{ width:34px; height:34px; border-radius:10px; background:var(--navy); color:#fff; font-family:var(--font-num); font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .rz-step h3{ margin:0 0 6px; font-size:18px; color:var(--navy); }
+  .rz-step p{ margin:0; color:var(--muted,#5a6479); font-size:15px; }
+  .rz-tiers{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:760px; margin:0 auto; }
+  .rz-tier{ background:var(--surface,#fff); border:1px solid var(--line,#e4e9f2); border-radius:18px; padding:24px; position:relative; }
+  .rz-tier.full{ border:2px solid var(--orange); }
+  .rz-tier .flag{ position:absolute; top:-12px; left:22px; background:var(--orange-ink); color:#fff; font-family:var(--font-num); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:12px; padding:3px 12px; border-radius:999px; }
+  .rz-tier .amt{ font-family:var(--font-num); font-size:44px; font-weight:700; color:var(--navy); line-height:1; }
+  .rz-tier .amt span{ font-size:16px; color:var(--muted,#5a6479); }
+  .rz-tier .nm{ color:var(--orange-dark); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:12px; margin-top:6px; }
+  .rz-tier p{ color:var(--muted,#5a6479); margin:10px 0 0; font-size:15px; }
+  #students{ background:#fff; }
+  .rz-demo{ display:block; width:max-content; max-width:100%; margin:0 auto 14px; background:var(--orange-soft); color:var(--orange-dark); border:1px solid #efd9c6; font-size:13px; font-weight:600; border-radius:999px; padding:5px 13px; }
+  .rz-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .rz-card{ background:#fff; border:1px solid var(--line,#e4e9f2); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 2px rgba(13,27,58,.05); }
+  .rz-photo{ position:relative; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; }
+  .rz-photo .sil{ width:44%; height:44%; opacity:.92; }
+  .rz-photo .demo{ position:absolute; top:10px; left:10px; background:rgba(0,0,0,.45); color:#fff; font-family:var(--font-num); font-weight:600; letter-spacing:.06em; font-size:11px; padding:4px 10px; border-radius:999px; }
+  .rz-photo .tier-badge{ position:absolute; bottom:10px; right:10px; background:#fff; color:var(--navy); font-family:var(--font-num); font-weight:700; font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .rz-body{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .rz-nm{ display:flex; align-items:baseline; gap:8px; }
+  .rz-nm h3{ margin:0; font-size:21px; font-weight:900; color:var(--navy); }
+  .rz-nm .age{ color:var(--muted,#5a6479); font-weight:600; font-size:14px; }
+  .rz-field{ display:flex; gap:8px; margin-top:10px; font-size:14px; }
+  .rz-field .lab{ color:var(--orange-dark); font-weight:700; font-size:11px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; flex:0 0 100px; padding-top:2px; }
+  .rz-field .val{ color:var(--text); }
+  .rz-dream{ margin-top:12px; color:var(--muted,#5a6479); font-size:14.5px; font-style:italic; border-left:3px solid var(--line,#e4e9f2); padding-left:11px; }
+  .rz-card .spons{ margin-top:16px; }
+  .rz-two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .rz-panel{ background:var(--surface,#fff); border:1px solid var(--line,#e4e9f2); border-radius:16px; padding:22px; }
+  .rz-panel.safe{ border-left:4px solid var(--orange); }
+  .rz-panel h3{ margin:0 0 10px; font-size:18px; color:var(--navy); }
+  .rz-panel ul{ margin:0; padding-left:18px; color:var(--muted,#5a6479); font-size:15px; } .rz-panel li{ margin:6px 0; }
+  .rz-final{ background:var(--navy); color:#fff; text-align:center; border-radius:22px; padding:44px 24px; }
+  .rz-final h2{ font-size:clamp(24px,4vw,34px); margin:0 0 10px; font-weight:900; }
+  .rz-final p{ color:#c6d2e8; max-width:560px; margin:0 auto 22px; }
+  @media(max-width:860px){ .rz-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:760px){ .rz-steps,.rz-two{ grid-template-columns:1fr; } }
+  @media(max-width:620px){ .rz-tiers{ grid-template-columns:1fr; } }
+  @media(max-width:560px){ .rz-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="SVM home"><img class="logo" src="../assets/SVM_Logo.svg" alt="SVM"></a>
+    <nav aria-label="Sections">
+      <a href="../" data-k="nav_home">SVM home</a>
+      <a href="../training/" data-k="nav_training">Training</a>
+      <a href="../get-the-app/" data-k="nav_app">The app</a>
+      <a href="../#fields" data-k="nav_fields">Fields</a>
+      <a href="./" aria-current="page">Raise a Missionary</a>
+      <a href="../#give" data-k="nav_give">Support</a>
+      <a class="hot" href="../conference/" data-k="nav_conf">Conference replay</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="rz-hero">
+    <div class="wrap">
+      <img class="logo" src="../assets/SVM_Logo_white.svg" alt="SVM">
+      <div class="eyebrow">Arise, World — a ministry of SVM</div>
+      <h1>Raise a <em>Missionary</em></h1>
+      <p class="verse">“Arise, shine, for your light has come.” — Isaiah 60:1</p>
+      <p class="lede">Sponsor one student, one-to-one, and help raise a future missionary in Bangkok. Watch your gift turn a young heart into a sent missionary.</p>
+      <div class="rz-btns">
+        <a class="btn" href="#students">Meet the students</a>
+        <a class="btn on-navy" href="#how">How it works</a>
+      </div>
+      <div class="rz-pair">
+        <span class="chip"><span class="r">Arise, World</span> — Raise a Missionary</span>
+        <b style="color:#aebbd6">·</b>
+        <span class="chip"><b>Into the World</b> — Send a Missionary</span>
+      </div>
+      <p style="color:#8ea0bf;font-size:12.5px;margin-top:14px">Raise them, then send them — one movement, two callings.</p>
+    </div>
+  </section>
+
+  <section class="rz-sec" id="how">
+    <div class="wrap">
+      <div class="rz-h"><span class="kicker">How it works</span><h2>One sponsor. One student. One calling.</h2>
+        <p>You're matched one-to-one with a student who has vowed to become a missionary — and you walk with them as they grow.</p></div>
+      <div class="rz-steps">
+        <div class="rz-step"><div class="n">1</div><h3>Match</h3><p>You're paired one-to-one with a student — their photo, story, and dream to be sent to the nations.</p></div>
+        <div class="rz-step"><div class="n">2</div><h3>Grow</h3><p>Your monthly gift covers their needs so they keep growing — in faith, in study, in calling.</p></div>
+        <div class="rz-step"><div class="n">3</div><h3>Report</h3><p>You receive regular growth reports — see exactly how your support is raising a missionary.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rz-sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="rz-h"><span class="kicker">Two ways to sponsor</span><h2>Choose your monthly support</h2></div>
+      <div class="rz-tiers">
+        <div class="rz-tier"><div class="amt">$100<span>/mo</span></div><div class="nm">Living</div><p>Covers a student's living expenses — the foundation that lets them keep going.</p></div>
+        <div class="rz-tier full"><div class="flag">Full support</div><div class="amt">$200<span>/mo</span></div><div class="nm">Living + Education</div><p>Covers living expenses and education — the fuller path from student to trained missionary.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rz-sec" id="students">
+    <div class="wrap">
+      <div class="rz-h"><span class="rz-demo">◆ Demo profiles — placeholder photos. Real students shown only with guardian consent.</span>
+        <span class="kicker">Meet the students</span><h2>Students who have vowed to go</h2>
+        <p>Each one is praying and preparing to be sent. Choose a student to sponsor and walk with them.</p></div>
+      <div class="rz-grid" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="rz-sec" style="padding-top:0">
+    <div class="wrap"><div class="rz-two">
+      <div class="rz-panel"><h3>The report you receive</h3>
+        <ul>
+          <li>Your student's first name, photo, and their calling</li>
+          <li>Quarterly growth — faith, studies, ministry steps, prayer requests</li>
+          <li>A clear line from your support to their progress toward being sent</li>
+        </ul></div>
+      <div class="rz-panel safe"><h3>Children protected first</h3>
+        <ul>
+          <li>Guardian consent for every photo and story</li>
+          <li>First name only; no address, school, or contact details</li>
+          <li>All communication through SVM — never direct or private</li>
+        </ul></div>
+    </div></div>
+  </section>
+
+  <section class="rz-sec" style="padding-top:0">
+    <div class="wrap"><div class="rz-final">
+      <h2>Raise a missionary with us</h2>
+      <p>Sponsor one student today. The one you raise will one day be sent — and reach a nation.</p>
+      <a class="btn" href="#students" style="background:var(--orange-ink)">Sponsor a student</a>
+      <p style="color:#8ea0bf;font-size:12.5px;margin-top:16px">Tax-deductible gifts are received by IM Mission Foundation Group Corp (EIN 99-2847865), a 501(c)(3) nonprofit. SVM is its DBA.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer class="foot-big">
+  <div class="wrap">
+    <div>
+      <img src="../assets/SVM_Logo.svg" alt="SVM">
+      <p data-k="ft_tag">Student Volunteer Movement · Bryan–College Station, TX</p>
+      <p class="tagline" style="margin-top:8px;font-size:13px">Mobilizing · Training · Sending</p>
+    </div>
+    <div><h4 data-k="ft_site">Site</h4><ul>
+      <li><a href="../" data-k="ft_l_home">SVM home</a></li>
+      <li><a href="../conference/" data-k="ft_l_conf">Mission Conference 2026</a></li>
+      <li><a href="../camp/" data-k="ft_l_camp">Pre-Field Camp 2027</a></li>
+      <li><a href="../training/" data-k="ft_l_training">Training</a></li>
+      <li><a href="./">Raise a Missionary</a></li>
+      <li><a class="app-link" href="../app/" data-k="ft_l_app">SVM app</a></li></ul></div>
+    <div><h4 data-k="ft_more">Get involved</h4><ul>
+      <li><a href="./">Raise a Missionary</a></li>
+      <li><a href="../#give" data-k="ft_l_give">Support SVM</a></li>
+      <li><a href="../host/" data-k="ft_l_host">Host a team</a></li>
+      <li><a href="../privacy/" data-k="ft_l_privacy">Privacy</a></li>
+      <li><a href="../terms/" data-k="ft_l_terms">Terms of Use</a></li>
+      <li><a href="mailto:imamerica2414@gmail.com" data-k="ft_l_contact">Contact</a></li></ul></div>
+    <div class="copy"><span data-k="ft_legal">IM Mission Foundation Group Corp (EIN 99-2847865) is a 501(c)(3) nonprofit organization.</span><span data-k="ft_hosted">Hosted by IM Mission Foundation Group Corp</span><span>© 2026 IM Mission Foundation Group Corp</span></div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script>
+// Demo student data — replace with real, consented profiles later.
+var students = [
+  {name:"Ploy", age:11, nation:"Myanmar", sendAge:22, dream:"Teach children the Bible in village schools", tier:"$100", hue:14},
+  {name:"Beam", age:14, nation:"Laos", sendAge:24, dream:"Plant churches in unreached villages", tier:"$200", hue:210},
+  {name:"Mai", age:17, nation:"Cambodia", sendAge:23, dream:"Serve as a medical missionary and nurse", tier:"$200", hue:160},
+  {name:"Krit", age:19, nation:"Vietnam", sendAge:25, dream:"Reach university students on campus", tier:"$100", hue:28},
+  {name:"Som", age:9, nation:"Thai hill tribes", sendAge:20, dream:"Translate Bible stories into tribal languages", tier:"$100", hue:280},
+  {name:"Tae", age:21, nation:"Japan", sendAge:26, dream:"Lead worship and music ministry", tier:"$200", hue:340}
+];
+var GIVE = (window.SVM_CONFIG && window.SVM_CONFIG.GIVING_URL) || "https://www.zeffy.com/en-US/donation-form/send-a-student-reach-a-nation";
+var sil = '<svg class="sil" viewBox="0 0 24 24" fill="#fff"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.6-9 6v2h18v-2c0-3.4-4-6-9-6Z"/></svg>';
+document.getElementById('cards').innerHTML = students.map(function(s){
+  return '<article class="rz-card">'+
+    '<div class="rz-photo" style="background:linear-gradient(150deg,hsl('+s.hue+' 55% 58%),hsl('+(s.hue+25)+' 50% 42%))">'+
+      '<span class="demo">DEMO PHOTO</span>'+sil+'<span class="tier-badge">'+s.tier+'/mo</span></div>'+
+    '<div class="rz-body">'+
+      '<div class="rz-nm"><h3>'+s.name+'</h3><span class="age">· age '+s.age+'</span></div>'+
+      '<div class="rz-field"><span class="lab">Wants to reach</span><span class="val">'+s.nation+'</span></div>'+
+      '<div class="rz-field"><span class="lab">Hopes sent at</span><span class="val">age '+s.sendAge+'</span></div>'+
+      '<div class="rz-dream">\u201C'+s.dream+'\u201D</div>'+
+      '<a class="btn small spons" href="'+GIVE+'" target="_blank" rel="noopener">Sponsor '+s.name+' — '+s.tier+'/mo</a>'+
+    '</div></article>';
+}).join('');
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
