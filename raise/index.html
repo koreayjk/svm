@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raise a Missionary · Arise World School · SVM</title>
+<meta name="description" content="Sponsor one student, one-to-one, and help raise a future missionary in Thailand.">
+<!-- 초안: 아동보호정책·보호자 동의서·내역이 확정되기 전까지 검색에 노출하지 않습니다. 출시할 때 이 줄을 지우고 sitemap.xml에 추가하세요. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://svmagain.org/raise/">
+<meta property="og:title" content="Raise a Missionary · Arise World School">
+<meta property="og:description" content="Sponsor one student, one-to-one, and help raise a future missionary in Thailand.">
+<meta property="og:image" content="https://svmagain.org/assets/images/og-share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://svmagain.org/raise/">
+<meta property="og:site_name" content="SVM · Student Volunteer Movement">
+<meta name="theme-color" content="#0D1B3A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* 이 페이지 전용: 평평한 표면, 그라데이션·글로우 없음 */
+  body::before { background: none; }
+  body { background: #F4F5F7; }
+  .top { position: fixed; left: 0; right: 0; top: 0; }
+  .r-hero { background: var(--navy); color: #fff; padding: 132px 0 64px; }
+  .r-hero .eyebrow { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.7); }
+  .r-hero h1 { font-size: clamp(40px, 8vw, 76px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 0; text-wrap: balance; }
+  .r-hero h1 em { font-style: normal; color: var(--orange); }
+  .r-hero .verse { margin: 18px 0 0; color: rgba(255,255,255,.72); font-size: 17px; }
+  .r-hero .lede { margin: 18px 0 0; max-width: 34em; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.5; text-wrap: balance; }
+  .r-hero .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+  .r-hero .textlink { color: #fff; font-weight: 500; text-underline-offset: 4px; }
+  .strip { background: #fff; box-shadow: 0 1px 0 var(--line); }
+  .strip .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-block: 14px; font-size: 14.5px; color: var(--muted); }
+  .strip b { color: var(--navy); font-weight: 700; }
+  .block p.big { font-size: 20px; line-height: 1.65; max-width: 38em; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 0 0 1px var(--line); }
+  .card small { font-size: 14px; font-weight: 700; color: var(--orange-dark); }
+  .card h3 { font-size: 22px; font-weight: 700; margin: 6px 0 8px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .caption { margin-top: 18px; color: var(--muted); max-width: 44em; }
+  .how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+  .how-steps li { position: static; padding-top: 22px; font-size: inherit; background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 0 0 1px var(--line); counter-increment: s; }
+  .how-steps li::before { position: static; width: auto; height: auto; border-radius: 0; background: none; display: block; content: counter(s); font-family: var(--font-num); font-weight: 600; font-size: 34px; line-height: 1; color: var(--orange); display: block; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .how-steps h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .how-steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tier { background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 0 0 1px var(--line); position: relative; }
+  .tier.full { box-shadow: 0 0 0 2px var(--orange); }
+  .tier .badge { position: absolute; top: 18px; right: 18px; font-size: 13px; font-weight: 700; color: var(--orange-dark); background: var(--orange-soft); border-radius: 8px; padding: 3px 10px; }
+  .tier .amt { font-family: var(--font-num); font-weight: 600; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tier .amt span { font-size: 22px; color: var(--muted); font-weight: 500; }
+  .tier h3 { font-size: 18px; margin: 12px 0 6px; font-weight: 700; }
+  .tier p { margin: 0 0 18px; color: var(--muted); font-size: 16.5px; }
+  .demo-note { display: inline-block; font-size: 14px; color: var(--muted); background: var(--fill); border-radius: 8px; padding: 4px 12px; margin-bottom: 18px; }
+  .students { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stu { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+  .stu .ph { position: relative; aspect-ratio: 4/3; background: #E6E9EF; display: grid; place-items: end center; color: #B6BDCB; }
+  .stu .ph svg { width: 54%; height: auto; display: block; }
+  .stu .ph .demo { position: absolute; left: 12px; top: 12px; font-size: 12px; font-weight: 700; color: var(--muted); background: #fff; border-radius: 6px; padding: 2px 8px; }
+  .stu .ph .tag { position: absolute; right: 12px; top: 12px; font-family: var(--font-num); font-weight: 600; font-size: 15px; color: #fff; background: var(--navy); border-radius: 8px; padding: 2px 10px; }
+  .stu .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .stu h3 { margin: 0; font-size: 20px; font-weight: 700; }
+  .stu h3 span { font-weight: 400; color: var(--muted-2); font-size: 15px; margin-left: 6px; }
+  .stu dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 15px; }
+  .stu dt { color: var(--muted-2); }
+  .stu dd { margin: 0; font-weight: 500; }
+  .stu q { color: var(--muted); font-size: 15.5px; quotes: "“" "”"; margin-top: 4px; }
+  .stu .btn { margin-top: auto; width: 100%; justify-content: center; }
+  .stu .body > .btn { margin-top: 12px; }
+  .sites { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sites dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 16px; }
+  .sites dt { color: var(--muted-2); }
+  .sites dd { margin: 0; }
+  .recv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .recv li { background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: 0 0 0 1px var(--line); }
+  .recv b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .recv span { color: var(--muted); font-size: 16px; }
+  .terms { max-width: 46em; padding-left: 20px; color: var(--muted); }
+  .terms li { margin: 6px 0; }
+  .fin-box { background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 0 0 1px var(--line); }
+  .fin-box ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+  .safe { background: var(--navy); color: #fff; border-radius: 22px; padding: 30px; }
+  .safe h2 { font-size: 26px; font-weight: 700; margin: 0 0 10px; letter-spacing: -.01em; }
+  .safe p { margin: 0; color: rgba(255,255,255,.8); font-size: 17px; max-width: 44em; }
+  .end-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 72px; }
+  .end-cta .card .btn { margin-top: 16px; }
+  .end-cta .card.send { background: var(--navy); color: #fff; box-shadow: none; }
+  .end-cta .card.send p { color: rgba(255,255,255,.78); }
+  .end-cta .card.send small { color: #FF9A62; }
+  @media (max-width: 900px) {
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    .students { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .two, .tiers, .sites, .recv, .end-cta, .students, .how-steps { grid-template-columns: 1fr; }
+    .r-hero { padding-top: 108px; }
+    .top nav { display: none; }
+  }
+  .block h2 { text-wrap: balance; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="SVM home"><img class="logo logo-dark" src="../assets/SVM_Logo.svg" alt="SVM"><img class="logo logo-light" src="../assets/SVM_Logo_white.svg" alt="SVM"></a>
+    <nav aria-label="Sections">
+      <a href="#how" data-k="nav_how">How it works</a>
+      <a href="#students" data-k="nav_students">Students</a>
+      <a href="#faq" data-k="nav_faq">FAQ</a>
+      <a href="../" data-k="nav_home">SVM home</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a class="btn small" href="#students" data-sponsor data-k="nav_cta">Sponsor</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="r-hero">
+    <div class="wrap">
+      <div class="eyebrow" data-k="h_eyebrow">Arise World School · a sponsorship ministry of SVM</div>
+      <h1><span data-k="h_t1">Raise a</span> <em data-k="h_t2">Missionary</em></h1>
+      <p class="verse" data-k="h_verse">“Arise, shine, for your light has come.” Isaiah 60:1</p>
+      <p class="lede" data-k="h_lede">Sponsor one student, one-to-one, and help raise a future missionary in Thailand.</p>
+      <div class="ctas">
+        <a class="btn" href="#students" data-sponsor data-k="h_cta">Sponsor a student</a>
+        <a class="textlink" href="#how" data-k="h_more">How it works</a>
+      </div>
+    </div>
+  </section>
+  <div class="strip"><div class="wrap">
+    <span><b>501(c)(3)</b> · EIN 99-2847865</span><span data-k="st_tax">Tax-deductible</span><span data-k="st_cancel">Cancel anytime</span>
+  </div></div>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="big" data-k="idea">In Thailand, from children to university students, some have vowed to become missionaries. Through Raise a Missionary, a sponsor is matched one-to-one with one of these students and supports them monthly. The sponsor follows that student's growth through regular reports, and watches their gift help turn a young heart into a sent missionary.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="two_h">Two callings, one movement</h2></div>
+      <div class="two">
+        <div class="card"><small data-k="two1_k">Raise · Arise World School</small><h3 data-k="two1_t">Raise a Missionary</h3><p data-k="two1_d">Sponsor a Thailand student 1:1 and raise them, over years, into a missionary.</p></div>
+        <div class="card"><small data-k="two2_k">Send · Into the World</small><h3 data-k="two2_t">Send a Missionary</h3><p data-k="two2_d">Mobilize U.S. college students and send them to the field (8 nations).</p></div>
+      </div>
+      <p class="caption" data-k="two_cap">Where the two meet: the missionaries SVM sends mentor the students SVM is raising. Raise, send, multiply: one movement, one cycle.</p>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="how_h">How sponsoring works</h2></div>
+      <ol class="how-steps">
+        <li><h3 data-k="s1_t">Choose a student</h3><p data-k="s1_d">Browse the students and pick one to sponsor.</p></li>
+        <li><h3 data-k="s2_t">Read their profile</h3><p data-k="s2_d">First name, age range, the nation they hope to reach and their dream. Photos appear only with guardian consent.</p></li>
+        <li><h3 data-k="s3_t">Start monthly giving</h3><p data-k="s3_d">Pick $100 or $200 a month and set up automatic card payment through Zeffy. You get a receipt each time.</p></li>
+        <li><h3 data-k="s4_t">Get letters and reports</h3><p data-k="s4_d">A welcome packet, a growth report every quarter, and letters through SVM.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="tiers">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="t_h">Two ways to sponsor</h2></div>
+      <div class="tiers">
+        <div class="tier"><div class="amt">$100<span> / month</span></div><h3 data-k="t1_t">Living</h3><p data-k="t1_d">Covers the student's living expenses, the foundation that lets them keep going.</p><a class="btn" href="#students" data-sponsor data-k="t_cta">Choose a student</a></div>
+        <div class="tier full"><span class="badge" data-k="t2_b">Full support</span><div class="amt">$200<span> / month</span></div><h3 data-k="t2_t">Living + education</h3><p data-k="t2_d">Covers living expenses and education, the fuller path from student to trained missionary.</p><a class="btn" href="#students" data-sponsor data-k="t_cta2">Choose a student</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="students">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="m_h">Meet the students</h2></div>
+      <span class="demo-note" data-k="m_demo">Sample profiles for this preview. Real students appear only after guardian consent.</span>
+      <div class="students" id="student-grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="campuses">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="c_h">Arise World School in Thailand</h2></div>
+      <div class="sites">
+        <div class="card"><h3 data-k="c1_t">Bangkok</h3>
+          <dl><dt data-k="c_stu">Students</dt><dd data-k="c1_s">Thai nationals</dd><dt data-k="c_ngo">Local NGO</dt><dd>Mission Thailand For Thai Foundation</dd><dt data-k="c_lead">Leads</dt><dd data-k="c1_l">Pastor Roger (local side)</dd></dl></div>
+        <div class="card"><h3 data-k="c2_t">Chiang Mai</h3>
+          <dl><dt data-k="c_stu2">Students</dt><dd data-k="c2_s">From neighboring nations (Laos, Myanmar, Malaysia…)</dd><dt data-k="c_ngo2">Local NGO</dt><dd>Chiang Mai Touching Foundation (CTF)</dd><dt data-k="c_lead2">Leads</dt><dd>Pastor McDonald</dd></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="receive">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="r_h">What you receive</h2></div>
+      <ul class="recv">
+        <li><b data-k="r1_t">A receipt each time</b><span data-k="r1_d">Zeffy emails a receipt after every gift.</span></li>
+        <li><b data-k="r2_t">A welcome packet</b><span data-k="r2_d">Your student's first name, photo (with consent), story and their vow.</span></li>
+        <li><b data-k="r3_t">A growth report every quarter</b><span data-k="r3_d">Spiritual growth, studies, ministry steps and prayer requests, with a clear line from your support to their progress.</span></li>
+        <li><b data-k="r4_t">A yearly tax receipt</b><span data-k="r4_d">Issued under the legal name and EIN of IM Mission Foundation Group Corp.</span></li>
+      </ul>
+      <p class="caption" data-k="r_note">All letters go through SVM. Please do not send gifts or packages, and do not exchange personal contact details with a student.</p>
+    </div>
+  </section>
+
+  <section class="block" id="terms">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="te_h">Terms</h2></div>
+      <ul class="terms">
+        <li data-k="te1">Cancel or pause anytime. There is no penalty.</li>
+        <li data-k="te2">A gift is received by IM Mission Foundation Group Corp, a 501(c)(3) nonprofit. Your choice of student is honored as a preference and reported openly. The Foundation keeps final control of how funds are used.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="fq_h">Questions</h2></div>
+      <div class="faq">
+        <details><summary data-k="q1">How much does it cost?</summary><p data-k="a1">$100 a month covers a student's living expenses. $200 a month covers living expenses and education.</p></details>
+        <details><summary data-k="q2">Can I choose my student?</summary><p data-k="a2">Yes. You pick a student from the profiles. Your choice is honored as a preference and reported openly.</p></details>
+        <details><summary data-k="q3">How do payments work?</summary><p data-k="a3">Monthly automatic card payment through Zeffy. You get an email receipt each time.</p></details>
+        <details><summary data-k="q4">Can I cancel or pause?</summary><p data-k="a4">Yes, anytime and without a penalty.</p></details>
+        <details><summary data-k="q5">Is my gift tax-deductible?</summary><p data-k="a5">Gifts are received by IM Mission Foundation Group Corp (EIN 99-2847865), a 501(c)(3) nonprofit, and receipts carry the legal name and EIN.</p></details>
+        <details><summary data-k="q6">What do I receive, and how often?</summary><p data-k="a6">A welcome packet, then a growth report every quarter, plus a yearly tax receipt.</p></details>
+        <details><summary data-k="q7">Can I write to my student or send gifts?</summary><p data-k="a7">You can write letters, and they go through SVM. Please do not send gifts or packages.</p></details>
+        <details><summary data-k="q8">Can I visit?</summary><p data-k="a8">Not at this time. We will announce a visit policy once our Child Protection Policy is in place.</p></details>
+        <details><summary data-k="q9">How do you protect the children?</summary><p data-k="a9">Guardian consent for every photo and report, first names and a broad location only, and no direct contact between sponsors and students. See the section below.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="finance">
+    <div class="wrap">
+      <div class="s-head"><h2 data-k="f_h">Where your gift goes</h2></div>
+      <div class="fin-box">
+        <ul>
+          <li data-k="f1">Tracked as a designated sub-fund, “Thailand — Raise a Missionary”, within SVM and IM Mission Foundation's 501(c)(3).</li>
+          <li data-k="f2">All gifts are received by the Foundation, and tax receipts carry the legal name and EIN.</li>
+          <li data-k="f3">Funds go to each local NGO under a grantee agreement.</li>
+          <li data-k="f4">Local NGO partners select students, gather reports and manage the local side. The Director of Field and Programs oversees the work and links students with sent missionaries. The Director of Operations and Finance handles matching, receipts and sponsor reports.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="protection">
+    <div class="wrap">
+      <div class="safe">
+        <h2 data-k="p_h">Child protection comes first</h2>
+        <p data-k="p_p">Because this ministry shares photos and stories of minors, safeguarding is built in before launch: guardian consent for every photo and report, minimal identifying information (first name only, broad location), no direct or private sponsor-to-student contact (all communication goes through SVM), and a written Child Protection Policy adopted first. This is the trust foundation of the whole ministry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="end-cta">
+        <div class="card"><small data-k="fi1_k">Arise World School</small><h3 data-k="fi1_t">Raise a Missionary</h3><p data-k="fi1_d">Sponsor a Thailand student 1:1 for $100 (living) or $200 (living + education) a month. Raise them into a missionary.</p><a class="btn" href="#students" data-sponsor data-k="fi1_c">Sponsor a student</a></div>
+        <div class="card send"><small data-k="fi2_k">Into the World</small><h3 data-k="fi2_t">Send a Missionary</h3><p data-k="fi2_d">Fund a U.S. student going to the field. Raise them, then send them.</p><a class="btn" data-give href="../#how" data-k="fi2_c">Give to send a student</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-big">
+  <div class="wrap">
+    <div>
+      <img src="../assets/SVM_Logo.svg" alt="SVM">
+      <p data-k="ft_tag">Student Volunteer Movement · Bryan–College Station, TX</p>
+    </div>
+    <div><h4 data-k="ft_site">Site</h4><ul>
+      <li><a href="../" data-k="ft_l_home">SVM home</a></li>
+      <li><a class="app-link" href="../app/" data-k="ft_l_app">SVM app</a></li>
+      <li><a href="../privacy/" data-k="ft_l_privacy">Privacy</a></li>
+      <li><a href="../terms/" data-k="ft_l_terms">Terms of Use</a></li></ul></div>
+    <div class="copy"><span data-k="ft_legal">Tax-deductible gifts are received by IM Mission Foundation Group Corp (EIN 99-2847865), a 501(c)(3) nonprofit. SVM is its DBA.</span><span>© 2026 IM Mission Foundation Group Corp</span></div>
+  </div>
+</footer>
+
+<script>
+  window.SVM_BASE = '../';
+  window.KO = {
+    nav_how: '후원 방법', nav_students: '학생들', nav_faq: '자주 묻는 질문', nav_home: 'SVM 홈', nav_cta: '후원하기',
+    h_eyebrow: 'Arise World School · SVM의 후원 사역',
+    h_t1: '선교사를', h_t2: '키웁니다',
+    h_verse: '“일어나라 빛을 발하라 이는 네 빛이 이르렀고” 이사야 60:1',
+    h_lede: '학생 한 명과 1:1로 결연하여, 태국의 미래 선교사를 함께 키웁니다.',
+    h_cta: '학생 후원하기', h_more: '후원 방법',
+    st_tax: '세금공제', st_cancel: '언제든 해지 가능',
+    idea: '태국에는 어린이부터 대학생까지 선교사가 되기로 서원한 학생들이 있습니다. Raise a Missionary는 후원자를 그 학생 한 명과 1:1로 연결하고, 매달 후원하며 정기 리포트로 그 성장을 지켜봅니다. 당신의 후원이 한 어린 마음을 파송되는 선교사로 자라게 합니다.',
+    two_h: '두 가지 부르심, 하나의 운동',
+    two1_k: '키움 · Arise World School', two1_t: '선교사를 키웁니다', two1_d: '태국 학생 한 명과 1:1로 결연해, 여러 해에 걸쳐 선교사로 키웁니다.',
+    two2_k: '보냄 · Into the World', two2_t: '선교사를 보냅니다', two2_d: '미국 대학생을 모아 훈련하고 선교지(8개국)로 보냅니다.',
+    two_cap: '두 길이 만나는 곳: SVM이 보낸 선교사들이 SVM이 키우는 학생들을 멘토링하고 제자 삼습니다. 키우고, 보내고, 번식합니다. 하나의 운동, 하나의 순환입니다.',
+    how_h: '후원은 이렇게 진행돼요',
+    s1_t: '학생 선택', s1_d: '학생 목록에서 한 명을 골라요.',
+    s2_t: '프로필 확인', s2_d: '이름, 나이대, 품고 있는 나라, 꿈을 확인해요. 사진은 보호자 동의 후에만 공개돼요.',
+    s3_t: '월 후원 시작', s3_d: '월 $100 또는 $200을 고르고 Zeffy에서 카드 자동결제를 등록해요. 매번 영수증을 받아요.',
+    s4_t: '편지와 소식', s4_d: '환영 패킷, 분기별 성장 리포트, SVM을 통한 편지를 받아요.',
+    t_h: '후원 방법 두 가지',
+    t1_t: '생활비', t1_d: '학생의 생활을 지탱하는 기본 후원이에요.', t_cta: '학생 고르기', t_cta2: '학생 고르기',
+    t2_b: '온전한 후원', t2_t: '생활비 + 교육비', t2_d: '생활비와 교육비를 함께 채워, 학생에서 훈련된 선교사로 가는 더 온전한 길이에요.',
+    m_h: '학생들을 만나 보세요', m_demo: '미리보기용 예시 프로필이에요. 실제 학생은 보호자 동의 후에만 공개돼요.',
+    c_h: '태국의 Arise World School',
+    c1_t: '방콕', c1_s: '태국 국적 학생', c1_l: 'Roger 목사 (현지 담당)',
+    c2_t: '치앙마이', c2_s: '주변국 출신 학생 (라오스·미얀마·말레이시아…)',
+    c_stu: '학생', c_stu2: '학생', c_ngo: '현지 NGO', c_ngo2: '현지 NGO', c_lead: '담당', c_lead2: '담당',
+    r_h: '후원하면 받는 것',
+    r1_t: '매번 영수증', r1_d: '후원할 때마다 Zeffy가 영수증을 이메일로 보내요.',
+    r2_t: '환영 패킷', r2_d: '학생의 이름, 사진(동의 시), 사연, 선교사가 되겠다는 서원을 받아요.',
+    r3_t: '분기별 성장 리포트', r3_d: '영적 성장, 학업, 사역 단계, 기도 제목과 함께 당신의 후원이 어떻게 학생의 성장으로 이어졌는지 보여드려요.',
+    r4_t: '연간 세금 영수증', r4_d: 'IM Mission Foundation Group Corp의 법인명과 EIN으로 발행돼요.',
+    r_note: '모든 편지는 SVM을 통해 전달돼요. 선물이나 소포는 보내지 말아 주세요. 학생과 개인 연락처를 주고받지도 않아요.',
+    te_h: '약관 요약',
+    te1: '언제든 해지하거나 잠시 멈출 수 있어요. 위약금은 없어요.',
+    te2: '후원금은 501(c)(3) 비영리 단체인 IM Mission Foundation Group Corp가 받아요. 학생 지정은 선호로 존중되고 투명하게 보고돼요. 자금 사용에 대한 최종 통제는 재단이 가져요.',
+    fq_h: '자주 묻는 질문',
+    q1: '비용은 얼마인가요?', a1: '월 $100은 학생의 생활비를, 월 $200은 생활비와 교육비를 채워요.',
+    q2: '학생을 직접 고를 수 있나요?', a2: '네. 프로필을 보고 한 명을 고르세요. 선택은 선호로 존중되고 투명하게 보고돼요.',
+    q3: '결제는 어떻게 되나요?', a3: 'Zeffy를 통한 월 카드 자동결제예요. 매번 이메일 영수증을 받아요.',
+    q4: '해지하거나 멈출 수 있나요?', a4: '네, 언제든 위약금 없이 가능해요.',
+    q5: '세금공제가 되나요?', a5: '후원금은 501(c)(3) 비영리 단체인 IM Mission Foundation Group Corp(EIN 99-2847865)가 받으며, 영수증에 법인명과 EIN이 들어가요.',
+    q6: '무엇을 얼마나 자주 받나요?', a6: '환영 패킷을 받고, 이후 분기마다 성장 리포트를, 매년 세금 영수증을 받아요.',
+    q7: '학생에게 편지를 쓰거나 선물을 보낼 수 있나요?', a7: '편지는 쓸 수 있고, SVM을 통해 전달돼요. 선물이나 소포는 보내지 말아 주세요.',
+    q8: '방문할 수 있나요?', a8: '지금은 받지 않아요. 아동보호정책이 갖춰지면 방문 정책을 안내할게요.',
+    q9: '아이들을 어떻게 보호하나요?', a9: '모든 사진과 리포트에 보호자 동의, 이름과 대략적 지역만 공개, 후원자와 학생의 직접 연락 금지예요. 아래 섹션을 확인해 주세요.',
+    f_h: '후원금은 이렇게 쓰여요',
+    f1: '“Thailand — Raise a Missionary”라는 지정 하위 기금으로 SVM과 IM Mission Foundation의 501(c)(3) 안에서 관리돼요.',
+    f2: '모든 후원금은 재단이 받고, 세금 영수증에는 법인명과 EIN이 들어가요.',
+    f3: '자금은 grantee agreement에 따라 각 현지 NGO에 전달돼요.',
+    f4: '현지 NGO 파트너가 학생을 선발하고 리포트를 모으며 현지를 운영해요. Director of Field and Programs가 전체를 감독하고 학생과 파송 선교사를 연결해요. Director of Operations and Finance가 매칭, 영수증, 후원자 리포트를 맡아요.',
+    p_h: '아이들의 안전이 먼저예요',
+    p_p: '이 사역은 미성년자의 사진과 사연을 다루므로, 출시 전부터 아동보호가 내장됩니다. 모든 사진과 리포트에 보호자 동의, 최소 정보만 공개(이름과 대략적 지역), 후원자와 학생의 직접 연락 금지(모든 소통은 SVM 경유), 그리고 아동보호정책 우선 채택. 이것이 사역 전체의 신뢰 기반입니다.',
+    fi1_k: 'Arise World School', fi1_t: '선교사를 키웁니다', fi1_d: '태국 학생 한 명과 1:1로, 월 $100(생활비) 또는 $200(생활비+교육비)으로 결연해 선교사로 키웁니다.', fi1_c: '학생 후원하기',
+    fi2_k: 'Into the World', fi2_t: '선교사를 보냅니다', fi2_d: '선교지로 가는 미국 학생을 후원하세요. 키우고, 그다음 보냅니다.', fi2_c: '학생 파송 후원하기',
+    ft_tag: '학생자원운동 · 텍사스 브라이언–컬리지 스테이션', ft_site: '사이트', ft_l_home: 'SVM 홈', ft_l_app: 'SVM 앱', ft_l_privacy: '개인정보', ft_l_terms: '이용약관',
+    ft_legal: '세금공제 후원금은 501(c)(3) 비영리 단체인 IM Mission Foundation Group Corp(EIN 99-2847865)가 받습니다. SVM은 그 DBA입니다.',
+    stu_age: '나이대', stu_reach: '품고 있는 나라', stu_where: '캠퍼스', stu_btn: '{n} 후원하기 · {t}/월', stu_demo: '예시',
+    s_myanmar: '미얀마', s_laos: '라오스', s_cambodia: '캄보디아', s_vietnam: '베트남', s_hill: '태국 산지 부족', s_japan: '일본',
+    s_bkk: '방콕', s_cnx: '치앙마이',
+    d_ploy: '시골 학교에서 어린이들에게 성경을 가르치기', d_beam: '복음이 닿지 않은 마을에 교회 세우기', d_mai: '의료 선교사이자 간호사로 섬기기', d_krit: '캠퍼스에서 대학생들에게 다가가기', d_som: '성경 이야기를 부족 언어로 옮기기', d_tae: '찬양과 음악 사역 이끌기',
+  };
+  // 샘플 학생 (데모). 실제 학생은 보호자 동의 후에만 추가: isDemo:false
+  const STUDENTS = [
+    { n: 'Ploy', age: '9–12', nation: 'Myanmar', nk: 's_myanmar', dream: 'Teach children the Bible in village schools', dk: 'd_ploy', site: 'Chiang Mai', sk: 's_cnx', tier: 100 },
+    { n: 'Beam', age: '13–15', nation: 'Laos', nk: 's_laos', dream: 'Plant churches in unreached villages', dk: 'd_beam', site: 'Chiang Mai', sk: 's_cnx', tier: 200 },
+    { n: 'Mai', age: '16–18', nation: 'Cambodia', nk: 's_cambodia', dream: 'Serve as a medical missionary and nurse', dk: 'd_mai', site: 'Chiang Mai', sk: 's_cnx', tier: 200 },
+    { n: 'Krit', age: '19+', nation: 'Vietnam', nk: 's_vietnam', dream: 'Reach university students on campus', dk: 'd_krit', site: 'Chiang Mai', sk: 's_cnx', tier: 100 },
+    { n: 'Som', age: '9–12', nation: 'Thai hill tribes', nk: 's_hill', dream: 'Translate Bible stories into tribal languages', dk: 'd_som', site: 'Bangkok', sk: 's_bkk', tier: 100 },
+    { n: 'Tae', age: '19+', nation: 'Japan', nk: 's_japan', dream: 'Lead worship and music ministry', dk: 'd_tae', site: 'Bangkok', sk: 's_bkk', tier: 200 },
+  ];
+</script>
+<script src="../config.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+  (function () {
+    const L = () => (typeof svmLang === 'function' ? svmLang() : 'en');
+    const T = (k, en) => (L() === 'ko' && window.KO[k]) || en;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const raiseUrl = (window.SVM_CONFIG || {}).RAISE_URL || '';
+    const sil = '<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="28" r="15" fill="currentColor"/><path d="M14 80c0-20 16-30 36-30s36 10 36 30z" fill="currentColor"/></svg>';
+    function render() {
+      const grid = document.getElementById('student-grid');
+      grid.innerHTML = STUDENTS.map(s => {
+        const label = L() === 'ko' ? (window.KO.stu_btn || '').replace('{n}', s.n).replace('{t}', '$' + s.tier) : 'Sponsor ' + s.n + ' · $' + s.tier + '/mo';
+        return `<article class="stu"><div class="ph">${sil}<span class="demo">${T('stu_demo', 'Sample')}</span><span class="tag">$${s.tier}/mo</span></div>
+          <div class="body"><h3>${esc(s.n)}</h3>
+          <dl><dt>${T('stu_age', 'Age range')}</dt><dd>${s.age}</dd><dt>${T('stu_reach', 'Wants to reach')}</dt><dd>${esc(T(s.nk, s.nation))}</dd><dt>${T('stu_where', 'Campus')}</dt><dd>${esc(T(s.sk, s.site))}</dd></dl>
+          <q>${esc(T(s.dk, s.dream))}</q>
+          <a class="btn" href="${raiseUrl ? esc(raiseUrl) : '#students'}" ${raiseUrl ? 'target="_blank" rel="noopener"' : ''}>${esc(label)}</a></div></article>`;
+      }).join('');
+    }
+    render();
+    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(render, 0)));
+    // 후원 버튼: 전용 Zeffy 폼 주소(RAISE_URL)가 config.js에 있을 때만 바로 연결
+    if (raiseUrl) document.querySelectorAll('[data-sponsor]').forEach(a => { a.href = raiseUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  })();
+</script>
+</body>
+</html>
